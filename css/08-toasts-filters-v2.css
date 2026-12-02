@@ -1,0 +1,236 @@
+/* ---------- TOAST STACK v2 (see the JS block of the same name) ---------- */
+#toast .tst{transition:none!important;transform-origin:50% 0;will-change:transform,opacity;touch-action:none}
+/* tucked toasts: one quiet near-white with a faint edge, content hidden */
+#toast:not(.open) .tst.back{background:color-mix(in srgb,var(--ink) 3%,var(--cell))!important;color:transparent!important;box-shadow:0 0 0 1px color-mix(in srgb,var(--ink) 7%,transparent),0 6px 18px rgba(0,0,0,.08)!important}
+#toast:not(.open) .tst.back>*{opacity:0!important}
+/* fanned out: every toast shows its own state again, and the whole list is the hit area */
+#toast.open{pointer-events:auto}
+#toast.open .tst{pointer-events:auto}
+#toast.open .tst>*{opacity:1!important}
+
+/* ---------- FILTERS v2 (see the JS block of the same name) ---------- */
+/* active filters under the type chips: removable chips, scrolling sideways, "Clear all" last */
+.flapr{margin:10px -16px 0;position:relative;z-index:7}
+.flaps{display:flex;align-items:center;gap:8px;overflow-x:auto;padding:2px 16px 4px;scrollbar-width:none}
+.flaps::-webkit-scrollbar{display:none}
+.flap{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 10px 0 12px;border:0;border-radius:16px;background:var(--tg-on-bg,#e9edf9);color:var(--tg-on-ink,#2654ff);font-size:14px;font-weight:600;white-space:nowrap}
+.flap .ic{opacity:.75}
+.flclr{flex:none;height:32px;border:0;background:none;color:var(--mu);font-size:14px;font-weight:600;padding:0 6px;white-space:nowrap}
+/* the sheet: Reset in the header, one solid result bar at the bottom */
+.flreset{justify-self:end;border:0;background:none;color:var(--ac);font-size:17px;font-weight:600;padding:0 4px;height:44px}
+.flreset:disabled{color:var(--mu);opacity:.45}
+#sheet .flfoot.flf{background:var(--gbg)!important;box-shadow:0 -.5px 0 var(--edge);padding-top:12px}
+#sheet .flf .flgo{flex:1;width:100%;height:50px}
+#sheet .flf .flgo:disabled{opacity:1;background:var(--fill);color:var(--mu)}
+/* counts per option; options that would show nothing are off */
+.flc{margin-left:6px;font-weight:500;color:var(--mu);font-variant-numeric:tabular-nums}
+.fltag[aria-checked=true] .flc{color:inherit;opacity:.75}
+.rw .flc{margin:0 10px 0 8px}
+.fltag:disabled,#sheet .rw[data-act=fltog]:disabled{opacity:.38}
+/* the demo/settings button never sits on top of a sheet */
+body:has(#sheet.on) #demob{opacity:0;pointer-events:none}
+
+/* FILTER ROW IN DAY HEADER: a full-width line at the foot of the day title; the title's own blurred scrim runs on behind it */
+#main .alld .sech.dayh:has(.flapr){flex-wrap:wrap}
+#main .alld .sech.dayh .flapr{flex:0 0 calc(100% + 32px);order:20;margin:6px -16px 0;font-size:initial;font-weight:initial;letter-spacing:normal}
+#main .alld .sech.dayh .flaps{padding:2px 16px 6px}
+
+/* FAVORITES + FILTERS: the count of favorites shown, at the start of the filter row */
+.nomflr .flapr{margin-top:14px}
+.flcnt{flex:none;font-size:14px;font-weight:600;color:var(--ink);padding:0 4px 0 0;white-space:nowrap}
+
+/* ---------- FILTERS FULL SCREEN (see the JS block of the same name) ---------- */
+#sheet.flpage{top:0!important;bottom:0!important;height:auto!important;max-height:none!important;border-radius:0!important;
+  padding-top:calc(env(safe-area-inset-top,0px) + 8px)!important;transform:none!important;opacity:0;filter:blur(10px);
+  transition:opacity .3s ease,filter .36s cubic-bezier(.2,.9,.25,1)!important;box-shadow:none!important}
+#sheet.flpage.on{opacity:1;filter:blur(0)}
+#sheet.flpage .shbar::before{display:none!important} /* no grab handle: it isn't a sheet you size */
+#sheet.flpage{padding-top:0!important}
+#sheet.flpage .shbar{padding-top:calc(env(safe-area-inset-top,0px) + 8px)!important;background:var(--gbg)!important;z-index:6}
+
+/* the page behind blurs away while the filters come in */
+body.flpopen #scrim{background:color-mix(in srgb,var(--gbg) 55%,transparent)!important;-webkit-backdrop-filter:blur(22px) saturate(1.4)!important;backdrop-filter:blur(22px) saturate(1.4)!important;transition:opacity .3s ease,backdrop-filter .3s ease!important}
+/* fully open: the page underneath is out of the hierarchy */
+body.flpin #main,body.flpin .tabs,body.flpin #botfade,body.flpin #flfab,body.flpin #tsearch,body.flpin #hprof,body.flpin #tjump,body.flpin #demob,body.flpin #qs,body.flpin #nowfix,body.flpin #udfix{visibility:hidden!important}
+/* counts on the switches and durations */
+#sheet .rw .flc{margin:0 12px 0 8px}
+.fldc .flc{display:block;font-style:normal;margin:4px 0 0;font-size:13px}
+.fldc:disabled{opacity:.38}
+
+/* NO OPTION COUNTS (owner decision 30 Nov): with ~28 sessions, a number behind every option was noise. The result button is
+   the one live count; an option that would leave nothing is still disabled, so you never end up with an empty list. */
+#sheet .flc{display:none!important}
+#sheet .flgo.bump{animation:flbump .32s cubic-bezier(.2,.9,.3,1.25)}
+@keyframes flbump{40%{transform:scale(1.035)}}
+
+/* FILTER ROW PLACEMENT FIX: the floating Filters button only exists anchored to a day title; elsewhere it's inline in the row */
+#flfab.on:not(.hdr){display:none!important}
+.flinl{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px;border:0;border-radius:16px;background:var(--cell);box-shadow:0 0 0 .5px var(--edge);color:var(--ink);font-size:14px;font-weight:600;white-space:nowrap}
+.flinn{min-width:20px;height:20px;padding:0 6px;border-radius:10px;background:var(--acbtn);color:#fff;font-size:12px;font-weight:700;display:inline-grid;place-items:center}
+
+/* ONLY AT THE TOP (owner 30 Nov): the active filters show once, in the day title that is pinned at the top (.cur).
+   The other day titles keep the room (so nothing jumps while scrolling) but stay empty; when the next day takes over the top,
+   the row fades in there. */
+#main .alld .sech.dayh .flapr{transition:opacity .2s ease,visibility 0s linear 0s}
+#main .alld .sech.dayh:not(.cur) .flapr{opacity:0;visibility:hidden;transition:opacity .12s ease,visibility 0s linear .12s}
+
+/* FILTER PAGE TRANSITION FIX: in = fade + blur + a hint of scale; out = the same back; no taps while it fades */
+#sheet.flpage{transform:scale(.985)!important;transition:opacity .3s ease,filter .34s cubic-bezier(.2,.9,.25,1),transform .4s cubic-bezier(.2,.9,.25,1)!important}
+#sheet.flpage.on{transform:none!important}
+#sheet.flpage:not(.on){pointer-events:none}
+@media (prefers-reduced-motion:reduce){#sheet.flpage,#sheet.flpage.on{transform:none!important;filter:none!important}}
+
+/* COUNT ROLL: count badge at the end of the result button */
+#sheet .flgo{display:inline-flex;align-items:center;justify-content:center;gap:8px}
+#sheet .flgo .flgn{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 8px;border-radius:13px;background:rgba(255,255,255,.24);font-size:15px;font-weight:700;font-variant-numeric:tabular-nums;line-height:20px}
+#sheet .flgo .fld{position:relative;display:inline-block;height:20px;overflow:hidden}
+#sheet .flgo .fld i{display:block;font-style:normal}
+#sheet .flgo .fld i.old{position:absolute;left:0;top:0;width:100%;text-align:center}
+#sheet .flgo.bump{animation:none}
+/* FILTER BAR ONCE: the applied-filters row exists once, in the first day title. Once you scroll past it, it stays pinned in place
+   (#flbar) while day titles change underneath; no other day title keeps room for it */
+#flbar{position:fixed;z-index:9;display:none;pointer-events:auto}
+#flbar.on{display:block}
+/* the other day titles stay short; only while one is pinned at the top (.cur) does its blurred scrim reach down under the pinned row and its time label. In the list it must not, or it blurs the first card under it */
+#main .alld .sech.dayh.cur:not(:has(.flapr))::before{bottom:calc(-33px - var(--flrowx,0px))!important}
+#flbar .flapr{margin:0!important}
+.flapr.flghost{visibility:hidden!important}
+body.flpin #flbar,body.spopen #flbar,body.agopen #flbar,body.dpopen #flbar,body.ncopen #flbar,body.covered #flbar,body.sheetlg #flbar{visibility:hidden}
+
+/* FILTER TYPE SCALE (owner request 30 Nov): everything inside the white elements uses two styles only.
+   Option label: 16px / 500, in every state (switch rows, topic chips, duration, venues).
+   Secondary text: 13px / 400, muted (duration ranges, time-of-day hour labels).
+   Section labels (15/600) and the title bar stay as they are. */
+#sheet.flpage .flsws .grow,#sheet.flpage .fltag,#sheet.flpage .fltag *,#sheet.flpage .seg b,#sheet.flpage .seg button>b,#sheet.flpage .grp .t,#sheet.flpage .rw .t,#sheet.flpage .fldc b,#sheet.flpage [data-k=venues] .t{font-size:16px!important;font-weight:500!important;letter-spacing:-.01em}
+#sheet.flpage .fldc span,#sheet.flpage .trx span,#sheet.flpage .trla,#sheet.flpage .trra{font-size:13px!important;font-weight:400!important}
+
+/* FILTER SECTIONS (owner request 30 Nov): the real event has many more options per group, so every section on the filter page
+   can collapse. Section titles use the Program day-title style (22px / 700), with the same round grey button right after the
+   title, here with one chevron (down = open, turns up when closed... see .closed). On the right: how many are chosen (blue
+   count, like the Filters chip), or for Time of Day the range, blue once it's narrowed */
+#sheet.flpage .flsh{display:flex;align-items:center;gap:8px;width:100%;margin:22px 0 10px;padding:0 4px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#sheet.flpage .shbar+.flsh{margin-top:8px}
+#sheet.flpage .flst{font-size:22px;font-weight:700;letter-spacing:-.44px;line-height:29.7px}
+#sheet.flpage .flcv{flex:0 0 auto;width:26px;height:26px;padding:5px;border-radius:13px;background:var(--fill);color:var(--ink);display:grid;place-items:center;transition:transform .3s cubic-bezier(.2,.9,.25,1)}
+#sheet.flpage .flsh[aria-expanded=false] .flcv{transform:rotate(-90deg)}
+#sheet.flpage .flss{margin-left:auto;display:flex;align-items:center}
+#sheet.flpage .flsn{min-width:22px;height:22px;padding:0 7px;border-radius:11px;background:var(--acbtn,var(--ac));color:#fff;font-size:13px;font-weight:700;display:grid;place-items:center;font-variant-numeric:tabular-nums}
+#sheet.flpage .flss .trval{font-size:15px;font-weight:600;color:var(--mu)}
+#sheet.flpage .flss .trval.set{color:var(--ac)}
+#sheet.flpage .flsb{display:grid;grid-template-rows:1fr;transition:grid-template-rows .32s cubic-bezier(.2,.9,.25,1),opacity .24s ease}
+#sheet.flpage .flsb.closed{grid-template-rows:0fr;opacity:0}
+#sheet.flpage .flsbi{min-height:0}
+#sheet.flpage .flsb.closed .flsbi,#sheet.flpage .flsb.anim .flsbi{overflow:hidden}
+#sheet.flpage .flsb.closed .flsbi{visibility:hidden;transition:visibility 0s linear .32s}
+@media (prefers-reduced-motion:reduce){#sheet.flpage .flsb,#sheet.flpage .flcv{transition:none}}
+
+/* BAR ON TOP: the pinned filter row's own scrim, only while no pinned title covers it */
+#flbar.solid{background:color-mix(in srgb,var(--gbg) 78%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+
+/* NO FILTER ROW: favorites info banner + the Filters button's "on" state */
+.flnote{display:flex;align-items:center;gap:10px;margin:30px 0 4px;position:relative;z-index:8;padding:10px 8px 10px 14px;border-radius:16px;background:color-mix(in srgb,var(--ac) 9%,var(--cell));color:var(--ink);font-size:15px;font-weight:500;line-height:20px}
+.flnote>svg{flex:none;color:var(--ac)}
+.flnote>span{flex:1;min-width:0}
+.flnotea{flex:none;border:0;background:none;color:var(--ac);font:inherit;font-weight:600;padding:4px 8px;border-radius:10px;cursor:pointer}
+#flfab:has(.flfn:not([hidden])){background:var(--ac)!important;color:#fff!important}
+#flfab:has(.flfn:not([hidden])) .flfn{background:#fff!important;color:var(--ac)!important;box-shadow:none!important}
+.flinl:has(.flinn){background:var(--ac)!important;color:#fff!important}
+.flinl:has(.flinn) .flinn{background:#fff!important;color:var(--ac)!important}
+
+/* SECTIONS v2: plain titles for the fixed sections, and a dot instead of a count on the others */
+#sheet.flpage .flsh.fix{cursor:default}
+#sheet.flpage .fldot{width:10px;height:10px;border-radius:5px;background:var(--ac);margin-right:6px}
+#sheet.flpage .flsh{margin:18px 0 10px}
+#sheet.flpage .flsh:not(.fix)+.flsb.closed{margin-bottom:-4px}
+
+/* STICKY FAVORITES BANNER (owner 30 Nov): the favorites banner lives where the filter row used to: inside the first day title,
+   held in place by the fixed copy (#flbar) once you scroll, under every day title, above the time labels. "Clear filters" */
+#main .alld .sech.dayh .flapr.flfav{margin:8px -16px 0;padding:0 16px}
+#flbar .flapr.flfav{padding:0 16px}
+.flfav .flnote{margin:0}
+
+/* the chosen from–to time reads at the same size and weight as the "Time of Day" title (owner 30 Nov) */
+#sheet.flpage .flss .trval,#sheet.flpage .flsh .trval{font-size:17px!important;font-weight:600!important;letter-spacing:-.2px;line-height:29.7px;min-height:29.7px;white-space:nowrap} /* owner 30 Nov: the range's box is as tall as the title, the text a step smaller so it never pushes the title onto two lines */
+#sheet.flpage .flst{white-space:nowrap}
+
+/* AVAILABILITY CHIPS (owner 30 Nov): "Fits my plan" and "Seats left" are chips like every other option on the page (blue when on),
+   not green settings switches; one short line under them says exactly what each does */
+#sheet.flpage .flavn{margin:10px 4px 0;font-size:13px;font-weight:400;line-height:18px;color:var(--mu)}
+
+/* QUICK AVAILABILITY chips in the Sessions list */
+.flquick{display:flex;gap:8px;margin:14px 0 2px}
+.flq{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border:0;border-radius:18px;background:var(--cell);color:var(--ink);font:inherit;font-size:15px;font-weight:500;box-shadow:0 0 0 .5px var(--edge);cursor:pointer}
+.flq[aria-pressed=true]{background:var(--ac);color:#fff;box-shadow:none}
+
+/* the banner's two copies (in the first day title, and the fixed one) must render identically, or the text visibly changes width
+   at the hand-over while scrolling: the day title sets its own letter-spacing, so pin it here */
+.flnote,.flnote *{letter-spacing:-.17px!important;word-spacing:0!important}
+
+/* SECTION HAIRLINES (owner 30 Nov): inset hairlines between the collapsible sections, starting at the text, not edge to edge */
+#sheet.flpage button.flsh{position:relative}
+#sheet.flpage .flsb+button.flsh::before{content:"";position:absolute;left:4px;right:0;top:-9px;height:.5px;background:rgba(60,60,67,.29)}
+@media (prefers-color-scheme:dark){#sheet.flpage .flsb+button.flsh::before{background:rgba(84,84,88,.6)}}
+
+/* OPTICAL CENTRE (owner 30 Nov): the day title's text box is trimmed to the capitals, so the chevron and the Filters button (both
+   placed from it) centre on the letters, not on the line box. On iOS the system font's line box sits lower than the caps, which
+   made the title look higher than its buttons */
+.sech.dayh .dayt>span{text-box:trim-both cap alphabetic}
+.sech.dayh .dayt{min-height:29.7px}
+
+/* DEMOS FILTERS BUTTON: the demo count moves next to the topic title, the right side is the Filters button's */
+body.demofab #main h2.sech{justify-content:flex-start;gap:8px}
+body.demofab #main h2.sech .shr{margin-left:0!important}
+body.demofab #main h2.sech>span:first-child{flex:none!important}
+body.demofab #flfab.hdr{transition:opacity .25s}
+
+/* ALL OPTION: duration gets a fourth column for Any */
+#sheet .fldur{grid-template-columns:repeat(4,minmax(0,1fr))!important}
+
+/* SELECT KINDS (owner 30 Nov): one look per kind of choice, so you can tell them apart.
+   Pick several = chips with a check (Session Type, Topic, Venue). Pick one = a segmented control (Session Duration, Time of Day is a range) */
+#sheet.flpage .fldseg{margin-top:0;height:40px}
+#sheet.flpage .fldseg>button{font-size:15px;font-weight:600}
+#sheet.flpage .fldseg>button:disabled{opacity:.35}
+#sheet.flpage .fldsub{margin-top:8px}
+
+/* SPEAKER DAY JUMP */
+.spkdays{display:flex;gap:6px;margin:-2px 0 10px}
+.spkday{display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px;border:0;border-radius:16px;background:none;color:var(--mu);font:inherit;font-size:15px;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+.spkday[aria-selected=true]{color:var(--ink)}
+.spkdays{position:relative}.spkday{position:relative;z-index:1;background:none!important}
+.spkind{position:absolute;left:0;top:0;height:32px;border-radius:16px;background:var(--fill);pointer-events:none;z-index:0;
+  transition:transform .34s cubic-bezier(.2,.9,.25,1),width .34s cubic-bezier(.2,.9,.25,1),opacity .2s}
+.spkday .nd{width:7px;height:7px;border-radius:4px;background:var(--ac)}
+#main .spkrow .spklab{display:none}
+
+/* SECTION JUMP: section titles on Demos, Speakers and Sponsors are tappable */
+body.secj #main h2.sech>span{cursor:pointer}
+
+/* NO FLICKER ON CLOSE */
+body.fxwait #udfix,body.fxwait #flfab{opacity:0!important;transition:none!important}
+
+/* AGENT ASTRO 3D: the canvas is a bit larger than the 32px slot so the ears never clip; the flat renders hide */
+.tabag .astro.is3d i{display:none!important}
+.tabag .astro canvas.a3d{position:absolute;left:-6px;top:-6px;width:44px;height:44px;pointer-events:none;filter:drop-shadow(0 2px 6px rgba(61,74,176,.32))}
+
+/* PAGE STAYS PUT (owner 30 Nov): opening the filters doesn't move the page behind (no zoom-out and lift as for sheets); only the
+   filter page fades in over the blurred page */
+body.flpopen .pagefx,body.flpin .pagefx{transform:none!important;filter:none!important;transition:none!important}
+
+/* ASTRO SPRITES: the sprite canvas replaces the flat layers and the orb's background picture */
+.astro.spr i{display:none!important}
+.orb.spr{background:none!important}
+.tabag .astro.spr{overflow:visible!important}
+.aspr{will-change:transform}
+
+
+/* AGENTFORCE TAB LIKE THE OTHERS (owner 1 Dec): Astro sits in the same 25px box as the other tab icons, so the label "Agentforce" lines up
+   with the other labels and is the same size. His drawing still overflows the box a little (sprite canvas is 1.25x) */
+.tabs .tabag{gap:0!important}
+.tabs .tabag .astro{width:25px!important;height:25px!important;margin-top:1px!important} /* 1px: puts the label on exactly the same line as the others */
+.tabs .tabag .astro>canvas.aspr{width:34px!important;height:34px!important;left:0!important;top:0!important;margin:-6.5px 0 0 -4.5px!important;transform-origin:50% 90%!important} /* drawn at 34px but bottom-aligned (owner 1 Dec): the bottom of his head sits where the other icons end (22.5px into the 25px box), he grows upwards */
+
+/* list hairlines between sessions keep 16pt on the right too, like on the left (owner comment 1 Dec) */
+.sc-list+.sc-list::before,.sc-list+.sc-list .scf::before,#main .grp.pfull .sc-list+.sc-list .scf::before{right:16px!important}
+
+body.dpopen.dpclose #udfix.on,body.dpopen.dpclose #flfab.on{opacity:1!important} /* BACK FROM A DETAIL PAGE: visible while sliding back in */

@@ -1,0 +1,154 @@
+/* motion tokens: every component uses these */
+:root{--ease:cubic-bezier(.2,.9,.25,1);--d-fast:140ms;--d-base:280ms;--d-slow:420ms}
+.typescr .tchip{display:inline-flex;align-items:center;gap:0;transition:background-color var(--d-base) var(--ease),color var(--d-base) var(--ease),padding var(--d-base) var(--ease)}
+.typescr .tchip .capf{max-width:0;opacity:0;margin-left:0;padding-left:0;border-left-width:0;overflow:hidden;white-space:nowrap;transition:max-width var(--d-base) var(--ease),opacity var(--d-fast) ease,margin var(--d-base) var(--ease),padding var(--d-base) var(--ease)}
+.typescr .tchip.hasf{padding-right:10px}
+.capn[hidden]{display:none!important}
+.typescr .tchip.hasf .capf{max-width:64px;opacity:1;margin-left:9px;padding-left:9px;border-left-width:1px;transition:max-width var(--d-base) var(--ease),opacity var(--d-base) ease var(--d-fast),margin var(--d-base) var(--ease),padding var(--d-base) var(--ease)}
+@media (prefers-reduced-motion:reduce){.typescr .tchip,.typescr .tchip .capf{transition:none}}
+
+.spkchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}.spkc .spkchips .chip{margin:0}
+.spkc.done .pho{filter:saturate(.35);opacity:.8}.spkc.done .t,.spkc.done .spks{color:var(--mu)}
+.chip.spk-done{background:var(--fill);color:var(--mu)}
+.chip .nd{width:6px;height:6px;border-radius:3px;background:currentColor;display:inline-block;margin-right:2px}
+.gh.spkday.past{color:var(--mu)}
+.lgo.row{width:72px;height:72px;padding:4px}.lgo.row b{font-size:12px;letter-spacing:-.04em}.lgo.row i{font-size:7px}
+
+/* Segmented control: the selection is one thumb that slides to the chosen segment (part of the component, not a per-button background) */
+.segc{position:relative;isolation:isolate}
+.segc>.segthumb{position:absolute;top:3px;bottom:3px;left:0;width:0;border-radius:17px;background:var(--segsel);box-shadow:0 2px 8px rgba(0,0,0,.12),0 0 0 .5px var(--edge);z-index:-1;pointer-events:none;transition:transform var(--d-base) var(--ease),width var(--d-base) var(--ease)}
+.segc.days2>.segthumb{border-radius:19px}
+.segc.hasthumb>button[aria-pressed=true]{background:none;box-shadow:none}
+.segc.hasthumb>button{transition:color var(--d-base) var(--ease)}
+@media (prefers-reduced-motion:reduce){.segc>.segthumb{transition:none}}
+
+/* soft blur fade behind the floating bottom bars, so busy content doesn't fight them; it shrinks with the bars */
+#botfade{position:fixed;left:0;right:0;bottom:0;height:calc(var(--tbb) + 150px);z-index:28;pointer-events:none;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  background:linear-gradient(to bottom,color-mix(in srgb,var(--gbg) 0%,transparent),color-mix(in srgb,var(--gbg) 55%,transparent) 55%,color-mix(in srgb,var(--gbg) 80%,transparent));
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 45%);mask-image:linear-gradient(to bottom,transparent,#000 45%);
+  transition:height var(--d-base) var(--ease),opacity var(--d-base) ease}
+body.tbmin #botfade{height:calc(var(--tbb) + 84px)}
+body.spopen #botfade,body.ncopen #botfade,body.agopen #botfade,body.dpopen #botfade{opacity:0}
+
+/* onboarding */
+.obcard{margin:18px 0 0;padding:16px 16px 12px;border-radius:24px;background:linear-gradient(150deg,color-mix(in srgb,var(--ac) 14%,var(--cell)),var(--cell) 60%);box-shadow:0 0 0 .5px var(--edge)}
+.obhd{display:flex;align-items:center;gap:8px}.obhd .orb{width:22px;height:22px}.obk{font-size:13px;font-weight:600;color:var(--mu)}
+.obt{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:8px 0 0}
+.obsum{margin-top:16px;background:var(--cell);border-radius:22px}
+.obdots{display:flex;gap:6px;justify-content:center;margin:2px 0 14px}.obdots i{width:22px;height:4px;border-radius:2px;background:var(--fill);transition:background var(--d-base) var(--ease),width var(--d-base) var(--ease)}.obdots i.done{background:color-mix(in srgb,var(--ac) 45%,var(--fill))}.obdots i.on{background:var(--ac);width:34px}
+.obq{font-size:26px;line-height:1.15;font-weight:700;letter-spacing:-.02em;margin:0 4px 6px}
+.obsub{margin:0 4px 14px}
+.obopts{display:flex;flex-direction:column;gap:8px}
+.obo{display:flex;align-items:center;gap:12px;text-align:left;border:0;background:var(--cell);border-radius:18px;padding:14px 16px;color:var(--ink);box-shadow:0 0 0 .5px var(--edge);transition:background-color var(--d-base) var(--ease),box-shadow var(--d-base) var(--ease)}
+.obo .t{display:block;font-size:17px;font-weight:600}.obo .m{display:block;font-size:14px;margin:2px 0 0;color:var(--mu)}
+.obo.on{background:color-mix(in srgb,var(--ac) 12%,var(--cell));box-shadow:0 0 0 2px var(--ac)}
+.obck{flex:none;width:26px;height:26px;border-radius:13px;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--sep);color:#fff;transition:background-color var(--d-fast) ease}
+.obo.on .obck{background:var(--ac);box-shadow:none}
+.obfoot{position:sticky;bottom:0}
+.obpick .sc{margin:0}
+
+/* profile indicator: just a dot, and only when unread notifications aren't already in view in the stack */
+#hprof .pdot{position:absolute;top:0;right:0;width:12px;height:12px;border-radius:6px;background:var(--red);box-shadow:0 0 0 2px #2a3be0;opacity:0;transform:scale(.4);transition:opacity var(--d-base) ease,transform var(--d-base) var(--ease),box-shadow .3s}
+body.stackaway #hprof .pdot{opacity:1;transform:none}
+body.hbar #hprof .pdot{box-shadow:0 0 0 2px var(--gbg)}
+
+/* rule: content you can't tap or open gets no container: just text on the page */
+.plain{margin:0 0 2px;line-height:1.45}
+.ptext{font-size:17px}
+.pdesc{margin-top:22px}
+.plainmap .route{background:none;border-radius:0;margin:6px -4px 0}
+.dpage .plainmap .route text{stroke:var(--gbg)}
+.spkhero{display:flex;justify-content:center;margin:10px 0 12px}
+
+.btn .bi,.btn .bl{display:inline-flex;align-items:center}
+.acts .btn{overflow:hidden;white-space:nowrap}
+
+/* under a sticky large header, small group labels scroll normally, so they never slide over it */
+#main .shsec:has(>.sech) .gh{position:static;margin:22px 0 6px;padding:0;pointer-events:auto}
+#main .shsec:has(>.sech) .gh::before{display:none}
+
+/* Type chip with an attached Favorites part, styled like Spotify's "Following":
+   the selected chip is a filled pill sitting at the start of a wider pill that holds the plain word "Favorites".
+   Off: the outer pill has the normal chip colour. On: the outer pill fills too, one shade deeper. */
+.typescr .tchipw{display:inline-flex;flex:none;align-items:center;border-radius:18px;background:transparent;transition:background-color var(--d-base) var(--ease)}
+.typescr .tchipw.sel{background:var(--cell)}
+.typescr .tchipw.sel.favon{background:color-mix(in srgb,var(--acbtn) 78%,#000)}
+.typescr .tchip{position:relative;z-index:1}
+.tfav{display:inline-flex;align-items:center;height:36px;border:0;background:none;color:var(--ink);font-size:15px;font-weight:600;max-width:0;padding:0;opacity:0;overflow:hidden;white-space:nowrap;flex:none;pointer-events:none;
+  transition:max-width var(--d-base) var(--ease),padding var(--d-base) var(--ease),opacity var(--d-fast) ease,color var(--d-base) var(--ease)}
+.tfav svg{display:none}
+.tchipw.sel .tfav{max-width:120px;padding:0 16px 0 12px;opacity:1;pointer-events:auto;transition:max-width var(--d-base) var(--ease),padding var(--d-base) var(--ease),opacity var(--d-base) ease var(--d-fast),color var(--d-base) var(--ease)}
+.tchipw.favon .tfav{color:#fff}
+@media (prefers-reduced-motion:reduce){.tfav,.typescr .tchip,.typescr .tchipw{transition:none}}
+
+.dpage .btn.s:not(.gon){background:var(--cell);box-shadow:0 0 0 .5px var(--edge)}
+
+.tchipw.nofav .tfav{max-width:0!important;padding:0!important;opacity:0!important;pointer-events:none}
+.typescr .tchipw.nofav.sel{background:transparent}
+
+.rsub{margin:14px 4px 0}
+.recdemo{padding:0 8px 0 0;align-items:stretch}.recdm{border:0;background:none;text-align:left;padding:11px 16px;color:var(--ink);min-width:0}.recdemo .bm{align-self:center}
+.rtopics{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+.rtopic{display:flex;flex-direction:column;align-items:flex-start;gap:2px;border:0;text-align:left;background:var(--cell);border-radius:18px;padding:14px;color:var(--ink);box-shadow:0 0 0 .5px var(--edge)}
+.rtopic .t{font-size:16px;font-weight:600}.rtopic .m{font-size:13px;margin:0;color:var(--mu)}
+.rtopic.on{box-shadow:0 0 0 2px var(--ac)}
+
+.dayrow .dchip .capl{display:inline-flex;align-items:center;gap:6px}
+.dayrow .dchip .nd{width:7px;height:7px;border-radius:4px;background:var(--ac);flex:none}
+.dayrow .tchipw.sel .dchip .nd{background:#fff}
+.dayrow .dchip.d-past:not([aria-pressed=true]) .capl{color:var(--mu)}
+.dayrow .dfix{margin-left:7px;min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:12px;font-weight:700;display:inline-grid;place-items:center;padding:0 5px}
+/* favourites shown in the agenda timeline: outlined, not filled, so attending stays the strong signal */
+.ev.evfav{background:transparent!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--heart) 70%,transparent)!important;border-style:dashed}
+.ev.evfav .scn::before{content:none}
+
+.seatrule{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:0;background:var(--cell);border-radius:18px;padding:12px 14px;color:var(--ink);font-size:15px;line-height:1.35;box-shadow:0 0 0 .5px var(--edge)}
+.seatrule>.ic{color:var(--grnt);flex:none}.seatrule .lnk{min-height:0;padding:0;flex:none;font-size:14px}
+.tagrow{display:flex;flex-wrap:wrap;gap:8px}
+.tagbtn{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 10px 0 16px;border:0;border-radius:22px;background:var(--cell);color:var(--ink);font-size:16px;font-weight:600;box-shadow:0 0 0 .5px var(--edge)}
+.tagbtn .m{margin:0;font-size:13px;font-weight:500;color:var(--mu)}
+
+/* one explanatory line under the actions, written by Agentforce (same mini mark as on Home) */
+.agline{display:flex;gap:10px;align-items:flex-start;padding:2px 4px}
+.agline .orb.xs{flex:none;margin-top:2px}
+.agline .m{margin:0;font-size:15px;line-height:1.4;color:var(--ink)}
+.lnk.inl{display:inline;min-height:0;padding:0;font-size:15px}
+
+.locl{display:inline-flex;align-items:center;gap:6px;border:0;background:none;padding:4px 0;margin:2px 4px 0;color:var(--ac);font-size:16px;font-weight:500;text-align:left}
+.locl .ic{flex:none}
+.locl .chev{display:inline-flex;color:var(--ac);opacity:.7}
+.loccard{display:block;width:100%;border:0;padding:0;text-align:left;background:var(--cell);border-radius:22px;overflow:hidden;color:var(--ink);box-shadow:0 0 0 .5px var(--edge)}
+.loccard .locmap .bigmap{pointer-events:none;background:color-mix(in srgb,var(--cell2) 70%,var(--cell))}
+.locrow{display:flex;align-items:center;gap:10px;padding:12px 16px;border-top:.5px solid var(--sep)}
+
+.chopt{display:flex;flex-direction:column;gap:10px}.chopt .foot{margin:0 4px}
+
+.tfav .fcn{margin-left:6px;font-variant-numeric:tabular-nums;opacity:.65}
+.tfav .fcn:empty{display:none}
+.tchipw.favon .tfav .fcn{opacity:.85}
+
+/* Explore day headers: a pill with previous/next day after the day name */
+.sech.dayh .dayt{display:inline-flex;align-items:center;gap:8px}
+.daystep{display:inline-flex;align-items:center;height:32px;border-radius:16px;background:var(--cell);box-shadow:0 0 0 .5px var(--edge);pointer-events:auto;overflow:hidden}
+.daystep button{width:40px;height:32px;border:0;background:none;color:var(--ac);display:grid;place-items:center;transition:color var(--d-fast) ease,background-color var(--d-fast) ease}
+.daystep button:first-child .ic{transform:rotate(180deg)}
+.daystep button:active:not(:disabled){background:var(--fill)}
+.daystep button:disabled{color:var(--sep);cursor:default}
+.daystep i{width:.5px;height:18px;background:var(--sep)}
+
+/* build your agenda: highlight picks as a divided list (rows aren't tappable, only the heart is) */
+.obstep{font-size:13px;font-weight:600;color:var(--mu);margin:0 4px 6px}
+.oblist{margin:4px 4px 0}
+.obli{display:flex;align-items:flex-start;gap:12px;padding:14px 0;border-bottom:.5px solid var(--sep)}
+.obli:last-child{border-bottom:0}
+.obli .t{font-size:17px;font-weight:600;line-height:1.25;margin:6px 0 2px}
+.obli .m{margin:0;font-size:14px}
+.obli .bm{flex:none;margin-top:18px}
+.oblab{display:inline-block;font-size:12px;font-weight:600;padding:3px 8px;border-radius:8px;background:var(--fill);color:var(--ink)}
+.oblab.keynotes{background:color-mix(in srgb,var(--ac) 14%,transparent);color:var(--ac)}
+.oblab.exp{background:color-mix(in srgb,#c2185b 14%,transparent);color:#c2185b}
+.obbuild{min-height:52vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:0 20px}
+.obspark{color:var(--ac);animation:obpulse 1.2s ease-in-out infinite}
+@keyframes obpulse{50%{transform:scale(1.12) rotate(8deg);opacity:.75}}
+@media (prefers-reduced-motion:reduce){.obspark{animation:none}}

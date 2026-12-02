@@ -1,0 +1,315 @@
+/* PLANNER DAY TITLE (owner 1 Dec) */
+#main .pdh{position:sticky;top:calc(var(--navh) - 2px);z-index:12;display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 -16px;padding:8px 16px 10px;background:var(--gbg)}
+#main .pdt{margin:0;font-size:22px;font-weight:700;letter-spacing:-.44px;line-height:1.2}
+#main .pdtb{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:0;font:inherit;color:var(--ink);letter-spacing:inherit;cursor:pointer}
+#main .pdchev{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:rgba(120,120,128,.14);color:var(--ink)}
+#main .pdfav{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px 0 10px;border:0;border-radius:18px;background:var(--cell);box-shadow:0 0 0 .5px var(--edge);color:var(--ink);font-size:15px;font-weight:600;cursor:pointer;transition:background .2s,color .2s}
+#main .pdfav .pdfn{min-width:20px;height:20px;padding:0 6px;border-radius:10px;display:inline-grid;place-items:center;font-size:12px;font-weight:700;background:rgba(120,120,128,.14);color:var(--ink)}
+#main .pdfav.on{background:var(--ac);color:#fff;box-shadow:none}
+#main .pdfav.on .pdfn{background:#fff;color:var(--ac)}
+
+/* FREE TIME, ONE FORM (owner 1 Dec) */
+#main .schfree1{display:flex;align-items:stretch;width:100%;border:0;background:none;padding:0;text-align:left;color:var(--mu);font:inherit;cursor:default}
+#main button.schfree1{cursor:pointer}
+#main .schfree1 .sfx{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:10px 16px;margin:0 16px 0 4px;border-radius:18px;background:rgba(120,120,128,.08);font-size:15px}
+#main .schfree1 .sfx b{font-weight:600;color:var(--mu)}
+#main .schfree1 .sff{display:inline-flex;align-items:center;gap:2px;font-size:15px;font-weight:600;color:var(--ac);white-space:nowrap}
+#main .schfree1 .sff.m{color:var(--mu);font-weight:500}
+#main .schplan{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;height:48px;margin:4px 0 14px;border:0;border-radius:24px;background:var(--ac);color:#fff;font-size:16px;font-weight:600;cursor:pointer}
+#main .schplan .spx{font-weight:500;opacity:.8}
+#main .schplan .spx::before{content:"·";margin:0 6px 0 0}
+#main .pempty{display:flex;flex-direction:column;align-items:center;text-align:center;gap:6px;padding:48px 24px 24px}
+#main .pempty b{font-size:20px;font-weight:700;color:var(--ink)}
+#main .pempty>span{font-size:15px;color:var(--mu);max-width:300px}
+#main .pempty .pea{display:flex;flex-direction:column;gap:10px;width:100%;max-width:280px;margin-top:16px}
+#main .pempty .pea .btn{justify-content:center}
+
+/* CARDS LIKE PROGRAM (owner 1 Dec): label row on top with the same gap as Program's list cards */
+#main .schr .schc .schtag{order:-1;margin:0 0 6px!important}
+#main .schr .schc .schl svg{display:none}
+
+/* WALK WARNING, COMPACT (owner 1 Dec) */
+#main .schwalk1{display:flex;align-items:stretch;width:100%;margin:2px 0}
+#main .wkb1{flex:1;min-width:0;display:flex;align-items:center;gap:8px;min-height:44px;margin:0 16px 0 4px;padding:8px 14px;border:0;border-radius:14px;background:color-mix(in srgb,var(--ora) 14%,var(--gbg));color:var(--orat);font:inherit;font-size:15px;text-align:left;cursor:pointer}
+#main .wkb1 .wk1t{flex:1;min-width:0}
+#main .wkb1 b{font-weight:700}
+
+/* ONE BAND, DONE RIGHT (owner 1 Dec): the pinned day title's frosted background is the band, and it is always as tall as the day title
+   plus one time label row, in place, by default. The time labels have no background of their own: their text simply becomes sticky inside
+   that band. Nothing switches on or off when a label locks on, when Favorites swaps the list, or when you come back from a page, so there
+   is nothing to flicker. Sessions and Favorites only */
+#main#main#main .alld .sech.dayh::before{bottom:calc(-1 * var(--ghH,32px))!important;background:color-mix(in srgb,var(--gbg) 78%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.6)!important;backdrop-filter:blur(18px) saturate(1.6)!important;-webkit-mask-image:none!important;mask-image:none!important;transition:none!important}
+#main#main#main .alld .gh::before,#main#main#main .alld .gh.ghs::before{display:none!important}
+#main#main#main .alld .gh{background:transparent!important}
+
+/* PLANNER LIKE PROGRAM (owner 1 Dec): the same grey page as Program, and free time in the light blue of a bookmarked button */
+body.onplan{--gbg:light-dark(#f2f2f7,#000000)!important;background:var(--gbg)!important}
+body.onplan #main .tchipw:not(.sel) .tchip,body.onplan #main .tchipw.sel:not(.favon){background:var(--cell)!important}
+#main .schfree1 .sfx{background:var(--tg-on-bg)!important}
+#main .schfree1 .sfx b{color:var(--tg-on-ink)!important}
+body.onplan #main .sch,body.onplan #main .schr,body.onplan #main .schfree,body.onplan #main .schwalk1,body.onplan #main .schrec,body.onplan #main .schnow{background:transparent!important}
+body.onplan #main .schr{border-bottom:0!important}
+
+/* START TIME ONLY (owner 1 Dec): the time column shows when something starts; the full range is in the card's meta line, like Program */
+#main .sch .sch1{font-size:15px;font-weight:700;color:var(--ink);white-space:nowrap}
+#main .schslot .schsx{background:var(--tg-on-bg)!important}
+
+/* PLANNER TOP BAR LIKE PROGRAM (owner 1 Dec): the pinned chip bar (with Plan this day) has the same frosted band as Program's pinned
+   headers, ending in a straight line, no fade */
+body.onplan #main .typerow::before{background:color-mix(in srgb,var(--gbg) 78%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.6)!important;backdrop-filter:blur(18px) saturate(1.6)!important;-webkit-mask-image:none!important;mask-image:none!important;bottom:0!important}
+body.onplan #main .schplanw{position:sticky;top:calc(var(--navh) + 66px)!important;z-index:12;margin:0 -16px;padding:12px 16px 12px} /* more room above the banner (owner 1 Dec); pinned right under the chip row, never over it */
+body.onplan #main#main .typerow.dayrow{margin-top:8px;top:calc(var(--navh) + 24px)!important} /* more room between the title and the day chips, also when pinned */
+body.onplan #main .schplanw::before{content:"";position:absolute;left:0;right:0;top:0;bottom:0;z-index:-1;background:color-mix(in srgb,var(--gbg) 78%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+body.onplan #main .schplanw .schplan{margin:0}
+
+/* TIME TO SCALE (owner 1 Dec): the Planner reads like a calendar. Each item starts on a hairline that runs from its start time to the
+   right edge; the time sits on the line. Cards and free slots are as tall as they last (2px a minute), never shorter than their content
+   (label row, title, time and place), so a long session is visibly longer and a 30-minute slot is a fixed step */
+body.onplan #main .sch,body.onplan #main .schfree{gap:0!important}
+body.onplan #main .schr,body.onplan #main .schslot,body.onplan #main .schrec,body.onplan #main .schfh{position:relative;min-height:calc(var(--dur,30) * 2px)!important;padding:8px 0 6px!important;box-sizing:border-box;border-bottom:0!important}
+body.onplan #main .schr::before,body.onplan #main .schslot::before,body.onplan #main .schrec::before,body.onplan #main .schfh::before{content:"";position:absolute;top:0;left:72px;right:16px;border-top:.5px solid var(--sep);pointer-events:none}
+body.onplan #main .schr .scht,body.onplan #main .schrec .scht,body.onplan #main .schslot .schst{align-self:flex-start!important;display:flex!important;align-items:center!important;justify-content:flex-end!important;width:78px!important;height:18px!important;margin-top:-17px!important;padding:0 10px 0 0!important;overflow:visible!important;line-height:18px;box-sizing:border-box}
+body.onplan #main .sch .sch1{font-size:13px;font-weight:600;color:var(--ink)}
+body.onplan #main .schslot .schst{font-size:13px;font-weight:500;color:var(--mu)}
+body.onplan #main .schr .schc,body.onplan #main .schrec .schrc{align-self:stretch}
+body.onplan #main .schslot{align-items:stretch!important}
+body.onplan #main .schslot .schsx{min-height:0!important;align-self:stretch;margin:0 16px 0 4px!important;flex:1}
+body.onplan #main .schfh{padding-left:82px!important;padding-right:20px!important;align-items:center}
+body.onplan #main .schpast{min-height:calc(var(--dur) * 2px)}
+
+/* PLANNER TIME GRID (owner 1 Dec) */
+#main .tg{position:relative;margin:28px 0 0}
+#main .tgl{position:absolute;left:64px;right:-16px;height:0;border-top:.5px solid var(--sep);pointer-events:none;z-index:1} /* above the free blocks, so a long free stretch still shows its half-hour steps; cards (z 2) cover it */
+#main .tgl span{position:absolute;left:-64px;top:-9px;width:62px;padding-right:6px;font-size:13px;font-weight:600;line-height:18px;color:var(--mu);white-space:nowrap;font-variant-numeric:tabular-nums}
+#main .tgf{position:absolute;left:78px;right:0;display:flex;align-items:flex-start;justify-content:space-between;gap:8px;border:0;border-radius:14px;background:var(--tg-on-bg);color:var(--tg-on-ink);font:inherit;font-size:14px;font-weight:600;text-align:left;padding:10px 14px;cursor:pointer;box-sizing:border-box;overflow:hidden}
+#main .tgf{z-index:0}
+#main .tgf b{display:inline-flex;align-items:center;gap:2px;color:var(--ac);font-weight:600;white-space:nowrap}
+#main .tgf.sm{align-items:center;padding:0 14px;font-size:13px;cursor:default}
+#main .tgc{position:absolute;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:10px 14px;border:0;border-radius:16px;background:var(--cell);box-shadow:0 0 0 .5px var(--edge),0 1px 3px rgba(0,0,0,.04);text-align:left;color:var(--ink);font:inherit;cursor:pointer;box-sizing:border-box;overflow:visible;z-index:2}
+#main .tgc .t{font-size:17px;font-weight:700;line-height:1.25}
+#main .tgc .schl{font-size:15px;color:var(--mu);line-height:1.3}
+#main .tgc .schtag{display:flex;gap:6px;flex-wrap:wrap;margin:0!important}
+#main .tgc.now{box-shadow:0 0 0 2px var(--ac)} /* current session: blue, the same blue as the now marker */
+
+#main .tgc.fav{background:color-mix(in srgb,var(--ac) 6%,var(--cell));box-shadow:none;outline:1.5px dashed color-mix(in srgb,var(--ac) 55%,transparent);outline-offset:-1.5px}
+#main .tgc.ov{box-shadow:0 0 0 1.5px var(--ora)}
+#main .tgw{position:absolute;display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 9px;border-radius:11px;background:color-mix(in srgb,var(--ora) 22%,var(--gbg));color:var(--orat);font-size:12px;font-weight:700;white-space:nowrap;z-index:3}
+#main .tgpast{position:absolute;left:-16px;right:-16px;top:-40.8px;z-index:0;pointer-events:none;
+  background:radial-gradient(circle,color-mix(in srgb,var(--ink) 7%,transparent) .9px,transparent 1.3px) 0 0/10.2px 10.2px; /* 10.2px = a tenth of a half hour (102px), with the dot in the middle of each cell: every hairline falls exactly between two rows of dots */
+  -webkit-mask-image:linear-gradient(#000,#000);mask-image:linear-gradient(#000,#000)}
+#main .tgpast.done::after{display:none} /* a day that is over: just the pattern, no blue band at the end (that marks now, today only) */
+#main .tgpast::after{content:"";position:absolute;left:0;right:0;bottom:0;height:56px;background:linear-gradient(transparent,color-mix(in srgb,var(--ac) 16%,transparent))}
+#main .tgnow{position:absolute;left:-16px;right:-16px;height:0;border-top:2px solid var(--ac);z-index:1;pointer-events:none}
+#main .tgnow::before{content:"";position:absolute;left:0;top:-11px;border-left:16px solid var(--ac);border-top:10px solid transparent;border-bottom:10px solid transparent}
+
+/* NOW FAB IN THE PLANNER (owner 1 Dec): the same blue pill as Program's, bottom centre above the tab bar, arrow to where now is */
+body.onplan #tjump{background:var(--ac)!important;color:#fff!important;box-shadow:0 4px 14px color-mix(in srgb,var(--ac) 35%,transparent)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;top:auto!important;bottom:calc(var(--tbb) + 76px)!important}
+body.onplan #tjump svg{flex:none}
+
+/* PLAN BANNER (owner 1 Dec): like the Favorites banner (light brand-blue, icon + text on the left), with a small filled button on the right */
+body.onplan #main .schplanw .schplan{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;height:auto;min-height:52px;margin:0;padding:8px 8px 8px 14px;border:0;border-radius:16px;background:color-mix(in srgb,var(--ac) 9%,var(--cell));color:var(--ink);font:inherit;font-size:15px;font-weight:500;text-align:left;cursor:pointer}
+body.onplan #main .schplan .spl{display:inline-flex;align-items:center;gap:10px;min-width:0}
+body.onplan #main .schplan .spl svg{color:var(--ac);flex:none}
+body.onplan #main .schplan .spb{flex:none;display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:18px;background:var(--ac);color:#fff;font-size:15px;font-weight:600;box-shadow:none}
+body.onplan #main .schplan .spx{display:none}
+
+/* ONE TOP BAND IN THE PLANNER (owner 1 Dec): like Program's pinned headers, the whole top (title, day chips, plan banner) sits on one
+   frosted band from the top of the screen down to just under the banner, with a straight edge. The chip row's band carries it all;
+   the banner and the top bars draw no background of their own */
+body.onplan #main#main .typerow.dayrow::before{top:calc(-1 * (var(--navh) + 24px) - env(safe-area-inset-top,0px))!important;bottom:-76px!important;left:-16px!important;right:-16px!important}
+body.onplan #main .schplanw::before{display:none!important}
+body.onplan #main:not(:has(.schplanw)) .typerow.dayrow::before{bottom:-12px!important} /* no banner (a day that is over): the band ends just under the chips */
+body.onplan #nav::before,body.onplan #hbar::before{display:none!important}
+
+/* STICKY FREE LABEL (owner comment 1 Dec): in a long free block the "free · Plan something" line sticks just under the pinned top while you
+   scroll through the gap, and leaves with the block's end. So the way in stays visible and tappable however tall the gap is */
+#main .tgf{overflow:clip!important;display:flex!important;flex-direction:column!important;justify-content:flex-start!important;align-items:stretch!important;padding:0!important}
+#main .tgf .tgfi{position:sticky;top:calc(var(--navh) + 152px);display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 14px}
+#main .tgf.sm .tgfi{padding:0 14px;height:100%;min-height:14px}
+body.onplan #main:not(:has(.schplanw)) .tgf .tgfi{top:calc(var(--navh) + 84px)}
+#main .tgc .tgfav{display:inline-flex;align-items:center;color:var(--ac)} /* favorite: just the icon, in the label row (owner 1 Dec) */
+#main .tgc .schtag{align-items:center}
+
+/* CARDS NEVER OUTGROW THEIR TIME (owner 1 Dec): a card is exactly as tall as it lasts (at least half an hour), its content is clipped to that
+   (title at most 2 lines), so cards side by side or one after another never cover each other. Side-by-side cards are compact: smaller title,
+   only the time in the meta line, label row on one line */
+#main .tgc{overflow:hidden!important}
+#main .tgc .t{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#main .tgc .schl{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+#main .tgc .schtag{flex-wrap:nowrap!important;overflow:hidden;max-width:100%}
+#main .tgc.nar{padding:8px 10px;gap:3px}
+#main .tgc.nar .t{font-size:15px}
+#main .tgc.nar .schl{font-size:13px;-webkit-line-clamp:1}
+#main .tgc.nar .schl .slx{display:none}
+
+/* EMPTY STATES CENTRED (owner 1 Dec): an empty list's message sits in the vertical middle of the space between the chips and the tab bar */
+#plist>.empty:only-child,#main>.typerow~.empty,#main .pempty{min-height:calc(100dvh - var(--navh) - 150px);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0!important;padding-top:0!important;padding-bottom:0!important;box-sizing:border-box}
+
+/* GRID v2: favorites as compact rows */
+#main .tgr{position:absolute;left:86px;right:0;height:50px;display:flex;align-items:center;gap:10px;padding:0 12px;border:0;border-radius:14px;background:color-mix(in srgb,var(--ac) 6%,var(--cell));outline:1.5px dashed color-mix(in srgb,var(--ac) 50%,transparent);outline-offset:-1.5px;color:var(--ink);font:inherit;text-align:left;cursor:pointer;z-index:2;box-sizing:border-box}
+#main .tgr.ingap{left:90px;right:8px;height:46px}
+#main .tgr .tgri{flex:none;color:var(--ac);display:inline-flex}
+#main .tgr .tgrt{display:flex;flex-direction:column;min-width:0}
+#main .tgr .t{font-size:15px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#main .tgr .schl{font-size:13px;color:var(--mu);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#main .tgbr{position:absolute;left:70px;width:2px;border-radius:1px;background:color-mix(in srgb,var(--ac) 40%,transparent);z-index:2}
+#main .tgsl{position:absolute;left:0;width:66px;padding-right:4px;box-sizing:border-box;text-align:right;font-size:11px;font-weight:700;color:var(--ac);line-height:16px;margin-top:16px;z-index:2}
+
+/* PLANNER SCHEDULE LIST (owner 1 Dec) */
+#main .sl{position:relative;margin:24px 0 0;display:flex;flex-direction:column}
+#main .slr{position:relative;display:flex;align-items:flex-start;gap:0;padding:10px 0 4px 78px}
+#main .slr::before{content:"";position:absolute;top:0;left:64px;right:-16px;border-top:.5px solid var(--sep)}
+#main .slr.gnext::before{display:none}
+#main .slr.past{background:radial-gradient(circle,color-mix(in srgb,var(--ink) 7%,transparent) .9px,transparent 1.3px) 0 0/10.2px 10.2px;margin:0 -16px;padding-left:94px;padding-right:16px}
+#main .slr.past::before{left:80px;right:0}
+#main .slt{position:absolute;left:0;top:-9px;width:62px;font-size:13px;font-weight:600;line-height:18px;color:var(--mu);white-space:nowrap;font-variant-numeric:tabular-nums}
+#main .slr.past .slt{left:16px}
+#main .slt .slsame{display:block;margin-top:6px;font-size:11px;font-weight:700;color:var(--ac);white-space:normal}
+#main .slr.ing::after{content:"";position:absolute;left:68px;top:10px;bottom:-6px;width:2px;border-radius:1px;background:color-mix(in srgb,var(--ac) 45%,transparent)}
+#main .slr.past.ing::after{left:84px}
+#main .slr.ing:not(.gnext)+.slr:not(.ing)::after{display:none}
+#main .slr.gnext{padding-top:4px}
+#main .slr.gnext .slt{top:12px;font-weight:500}
+#main .slc{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:12px 14px;border:0;border-radius:16px;background:var(--cell);box-shadow:0 0 0 .5px var(--edge),0 1px 3px rgba(0,0,0,.04);text-align:left;color:var(--ink);font:inherit;cursor:pointer}
+#main .slc .t{font-size:17px;font-weight:700;line-height:1.25}
+#main .slc .schl{font-size:14px;color:var(--mu);line-height:1.35}
+#main .slc .schtag{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:0!important}
+#main .slc .tgfav{display:inline-flex;color:var(--ac)}
+#main .slc.now{position:relative;overflow:hidden} /* the bar runs the full height and follows the card's rounded corners */
+#main .slc.ov{box-shadow:0 0 0 1.5px var(--ora)}
+#main .slc.fav{background:color-mix(in srgb,var(--ac) 6%,var(--cell));box-shadow:none;outline:1.5px dashed color-mix(in srgb,var(--ac) 50%,transparent);outline-offset:-1.5px}
+#main .slf{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:44px;padding:8px 14px;border:0;border-radius:14px;background:var(--tg-on-bg);color:var(--tg-on-ink);font:inherit;font-size:15px;text-align:left}
+#main button.slf{cursor:pointer}
+#main .slf b{font-weight:600}
+#main .slf .m{color:var(--mu);font-size:14px}
+#main .slf .slfa{display:inline-flex;align-items:center;gap:2px;color:var(--ac);font-weight:600;white-space:nowrap}
+#main .slw{position:absolute;left:92px;top:-2px;z-index:2;display:inline-flex;align-items:center;gap:4px;height:22px;padding:0 9px;border-radius:11px;background:color-mix(in srgb,var(--ora) 22%,var(--gbg));color:var(--orat);font-size:12px;font-weight:700;white-space:nowrap}
+#main .slr .slw+.slc{margin-top:14px}
+#main .slnow{display:none} /* now is shown by the blue time label instead (owner 1 Dec) */
+#main .slnow::before{content:"";position:absolute;left:0;top:-11px;border-left:16px solid var(--ac);border-top:10px solid transparent;border-bottom:10px solid transparent}
+
+/* PLANNER WITH PROGRAM'S TIME HEADERS (owner 1 Dec) */
+#main .sl2{position:relative;margin:8px 0 0}
+#main .slg{position:relative}
+#main .slh{position:sticky;top:calc(var(--navh) + 142px);z-index:6;margin:14px -16px 0;padding:6px 16px 6px;font-size:15px;font-weight:600;color:var(--mu);white-space:nowrap}
+#main .slh::before{content:"";position:absolute;inset:0;z-index:-1;background:color-mix(in srgb,var(--gbg) 78%,transparent);-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6)}
+body.onplan #main:not(:has(.schplanw)) .slh{top:calc(var(--navh) + 72px)}
+#main .sl2r{position:relative;padding:4px 0}
+#main .sl2r .slc,#main .sl2r .slf{width:100%;box-sizing:border-box}
+#main .sl2r.past,#main .slh.past{background-image:radial-gradient(circle,color-mix(in srgb,var(--ink) 7%,transparent) .9px,transparent 1.3px);background-size:10.2px 10.2px}
+#main .sl2r.past{margin:0 -16px;padding:4px 16px}
+#main .slov{display:inline-flex;align-items:center;gap:5px;margin-top:2px;font-size:13px;font-weight:600;color:var(--ac)}
+#main .slw2{display:inline-flex;align-items:center;gap:4px;height:22px;margin:0 0 6px 10px;padding:0 9px;border-radius:11px;background:color-mix(in srgb,var(--ora) 22%,var(--gbg));color:var(--orat);font-size:12px;font-weight:700;white-space:nowrap}
+#main .slh.cur{color:var(--ac)}
+#main .slh{display:flex;align-items:center;justify-content:space-between}
+#main .slh .slhn,#main .gh .ghn{font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--ac)}
+#main .gh.cur{color:var(--ac)}
+#main .gh.cur{display:flex!important;align-items:center;justify-content:space-between}
+
+/* RUNNING NOW (owner 1 Dec): a blue bar of a few px on the left of what's on now, instead of an outline; Planner and Program alike */
+#main .slc.now::before,#main .sc.run::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;border-radius:0;background:var(--ac);pointer-events:none;z-index:2}
+#main .sc.run{position:relative}
+
+#main .slcont{display:flex;align-items:baseline;gap:6px;width:100%;min-height:32px;padding:4px 14px;border:0;border-left:3px solid color-mix(in srgb,var(--ink) 14%,transparent);border-radius:0;background:none;color:var(--mu);font:inherit;font-size:14px;text-align:left;cursor:pointer;box-sizing:border-box}
+#main .slcont>span:first-child{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+#main .slcont .m{white-space:nowrap;flex:none}
+
+/* PLANNER ROWS LIKE PROGRAM (owner 1 Dec): full-width items edge to edge, like Program's list, with a 4px time bar on the left of every
+   item: grey for what's over, solid blue for what's on now, light blue for what's still to come */
+#main .sl2r{padding:0!important}
+#main .sl2r+.sl2r{margin-top:1px}
+#main .sl2r.past{margin:0!important;padding:0!important;background:none!important}
+#main .sl2r .slc,#main .sl2r .slf,#main .sl2r .slcont{position:relative;width:calc(100% + 32px)!important;margin:0 -16px!important;border-radius:0!important;box-shadow:none!important;outline:none!important;padding-left:20px!important;padding-right:16px!important;box-sizing:border-box;overflow:visible}
+#main .sl2r .slc{background:var(--cell)}
+#main .sl2r .slc.fav{background:color-mix(in srgb,var(--ac) 6%,var(--cell))}
+#main .sl2r .slf{min-height:48px;border-radius:0!important}
+#main .sl2r .slcont{border-left:0!important;background:var(--cell);min-height:36px}
+#main .sl2r::before{content:"";position:absolute;left:-16px;top:0;bottom:-1px;width:4px;background:color-mix(in srgb,var(--ac) 28%,var(--cell));pointer-events:none;z-index:2}
+#main .sl2r:has(.st-past)::before{background:color-mix(in srgb,var(--ink) 16%,var(--cell))}
+#main .sl2r:has(.st-now)::before{background:var(--ac)}
+#main .slc.now::before,#main .sl2r .slc::before{display:none}
+#main .sl2r .slw2{margin:6px 0 6px 4px}
+
+/* one continuous bar down the whole left side: the time headers carry it too (grey past, blue now, light blue to come) */
+#main .slh::after{content:"";position:absolute;left:0;top:0;bottom:-1px;width:4px;background:color-mix(in srgb,var(--ac) 28%,var(--cell));pointer-events:none}
+#main .slh.past::after{background:color-mix(in srgb,var(--ink) 16%,var(--cell))}
+#main .slh.cur::after,#main .slg:has(.st-now) .slh::after{background:var(--ac)}
+#main .slg:has(.st-next):not(:has(.st-now)) .slh::after{background:color-mix(in srgb,var(--ac) 28%,var(--cell))}
+#main .slg{margin-top:0}
+#main .slh{margin-top:0!important;padding-top:14px!important}
+
+/* TIME BAR BY THE CLOCK (owner 1 Dec): the left bar follows the half hours, not the sessions: half hours that are over are grey (also
+   under a session that is still running), the half hour you're in is solid blue, what's to come light blue */
+#main .slg.s-past .sl2r::before,#main .slg.s-past .slh::after{background:color-mix(in srgb,var(--ink) 16%,var(--cell))!important}
+#main .slg.s-cur .sl2r::before,#main .slg.s-cur .slh::after{background:var(--ac)!important}
+#main .slg.s-next .sl2r::before,#main .slg.s-next .slh::after{background:color-mix(in srgb,var(--ac) 28%,var(--cell))!important}
+
+/* STILL RUNNING (owner 1 Dec): an item in a half hour that is over but still running gets a bar that runs from grey (the part that's
+   over) into solid blue (where it carries on into now), so it flows into the blue of the current half hour below */
+#main .slg.s-past .sl2r:has(.st-now)::before{background:linear-gradient(color-mix(in srgb,var(--ink) 16%,var(--cell)),var(--ac))!important}
+
+/* FAVORITES ON THE TIME BAR (owner 1 Dec): a favorite isn't in your plan, so its part of the bar is dashed, in the colour of its moment */
+#main .slg.s-past{--bc:color-mix(in srgb,var(--ink) 16%,var(--cell))}
+#main .slg.s-cur{--bc:var(--ac)}
+#main .slg.s-next{--bc:color-mix(in srgb,var(--ac) 28%,var(--cell))}
+#main .slg .sl2r:has(.slc.fav)::before{background:repeating-linear-gradient(var(--bc) 0 6px,transparent 6px 11px)!important}
+
+
+/* FAVORITE BLOCK (owner 1 Dec): a favorite row has a block on the left with the bookmark in it, so it reads as something else than a
+   session in your plan */
+#main .sl2r .slc.fav{flex-direction:row!important;align-items:stretch!important;gap:14px!important}
+#main .sl2r .slc.fav .slfb{flex:none;width:44px;display:grid;place-items:center;border-radius:12px;background:var(--ac);color:#fff}
+#main .sl2r .slc.fav .slcb{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}
+
+/* SHORT FREE TIME (owner 1 Dec): a gap under 30 minutes between two things in your plan is a free item without a header and without
+   Plan something ("10 min free"), lower than a normal free item */
+#main .slbrk2 .slf{min-height:36px!important;padding-top:6px;padding-bottom:6px}
+#main .slbrk2{margin-top:8px}
+#main .slbrk{position:relative;padding:10px 0 2px;font-size:14px;font-weight:500;color:var(--mu)}
+#main .slbrk::after{content:"";position:absolute;left:-16px;top:0;bottom:-1px;width:4px;background:var(--bc)}
+
+/* WALK WARNING AS A BANNER (owner 1 Dec): full item width, right on top of the card it belongs to */
+#main .sl2r .slw2{display:flex!important;align-items:center;gap:6px;width:calc(100% + 32px);height:auto!important;min-height:36px;margin:0 -16px!important;padding:8px 16px 8px 20px!important;border-radius:0!important;box-sizing:border-box;font-size:14px!important;background:color-mix(in srgb,var(--ora) 18%,var(--cell))!important}
+
+#main .sl2r .slf.slfw{justify-content:flex-start!important;gap:8px;background:color-mix(in srgb,var(--ora) 18%,var(--cell))!important;color:var(--orat)!important}
+#main .sl2r .slf.slfw b{font-weight:700}
+
+/* PLAN LEADS (owner 1 Dec) */
+/* 1. what's over steps back: lighter card on the page grey, muted title and labels; still a button you can open */
+#main .slg.s-past .sl2r .slc{background:color-mix(in srgb,var(--cell) 45%,var(--gbg))!important}
+#main .slg.s-past .sl2r .slc .t{color:var(--mu)}
+#main .slg.s-past .sl2r .slc .schtag{opacity:.5}
+#main .slg.s-past .slh{color:color-mix(in srgb,var(--mu) 70%,transparent)}
+/* 2. favorites are quieter than your plan: no white card (they sit on the page grey), a small light-blue bookmark tile, a lighter title */
+#main .sl2r .slc.fav{background:transparent!important;gap:12px!important}
+#main .sl2r .slc.fav .slfb{width:32px;height:32px;align-self:flex-start;border-radius:9px;background:var(--tg-on-bg);color:var(--ac)}
+#main .sl2r .slc.fav .slfb svg{width:16px;height:16px}
+#main .sl2r .slc.fav .t{font-size:16px;font-weight:600}
+#main .sl2r .slc.fav .schtag .chip,#main .sl2r .slc.fav .schtag [class*=bdg]{opacity:.75}
+#main .sl2r .slc.fav .slov{font-weight:500;color:var(--mu)}
+
+/* FREE TIME AS INSET BANNERS (owner 1 Dec): free items start on the same line as the favorites' bookmark tile (20pt from the screen edge),
+   end 16pt from the right, rounded, with the page grey around them */
+#main .sl2r .slf{width:calc(100% - 4px)!important;margin:8px 0 8px 4px!important;border-radius:14px!important;padding-left:14px!important;padding-right:14px!important}
+
+/* FREE TIME WITH A WALK THAT DOESN'T FIT (owner comment 1 Dec): free time stays blue, running into yellow; the walk gets the emphasis */
+#main .sl2r .slf.slfw{justify-content:space-between!important;background:linear-gradient(90deg,var(--tg-on-bg) 25%,color-mix(in srgb,#ffc533 38%,var(--cell)))!important;color:var(--tg-on-ink)!important}
+#main .slfw .slwf{font-weight:600;white-space:nowrap}
+#main .slfw .slwk{display:inline-flex;align-items:center;gap:5px;font-weight:700;color:var(--orat);white-space:nowrap}
+#main .pblk .pbk,#sheet .pblk .pbk{width:56px;flex:none;font-size:15px;color:var(--mu)}
+#sheet .pblk .pbrow{display:flex;align-items:center;gap:12px;margin-top:10px}
+#sheet .pblk .pbval .pbd{display:block;font-size:13px;color:var(--mu);font-weight:500}
+
+#tfavb{position:fixed;z-index:26;top:calc(env(safe-area-inset-top,0px) + 12px);right:calc(var(--sx,0px) + 16px + 44px + 10px);width:44px;height:44px;border-radius:22px;border:0;display:none;place-items:center;color:var(--ink);transition:opacity .25s,background-color var(--d-base) var(--ease),color var(--d-base) var(--ease)}
+body.onplan #tfavb{display:grid}
+#tfavb.on{background:var(--ac);color:#fff}
+#tfavb .fbn{position:absolute;top:-3px;right:-3px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--ac);color:#fff;font-size:11px;font-weight:700;line-height:18px;text-align:center;font-variant-numeric:tabular-nums;box-shadow:0 0 0 2px var(--gbg)}
+#tfavb .fbn:empty,#tfavb.on .fbn{display:none}
+body.sheetlg #tfavb,body.ncopen #tfavb,body.spopen #tfavb,body.agopen #tfavb,body.dpopen #tfavb,body.covered #tfavb,body.flpin #tfavb{opacity:0;pointer-events:none}
+#main .pldate{height:36px;display:flex;align-items:center;font-size:17px;font-weight:600;color:var(--mu)}
+
+#main .slg.s-cur:not(:has(.slbrk2))::after{content:"";position:absolute;left:-16px;top:0;bottom:0;width:4px;z-index:3;pointer-events:none;background:linear-gradient(color-mix(in srgb,var(--ink) 16%,var(--cell)),var(--ac) calc(var(--p,0) * 100%))}
+#main .typerow.pld1{padding-left:16px}
+
+#main .slg.s-cur:not(:has(.slbrk2)) .sl2r::before,#main .slg.s-cur:not(:has(.slbrk2)) .slh::after{background:transparent!important}
+body.onplan #main#main .typerow.pld1{margin-top:-6px}

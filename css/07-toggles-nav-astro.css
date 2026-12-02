@@ -1,0 +1,72 @@
+/* ---------- TOGGLE BUTTONS: Figma "Button-Togglable" (Events App), idle and active states ----------
+   Idle (Default): white, 1px #EDF2FA border, navy #032D60 bold label, blue #2654FF icon.
+   Active (Activated): #E9EDF9 fill, no border, label and icon blue #2654FF.
+   Fully rounded. Size S is 36px (cards); detail pages use 44px for a comfortable tap target.
+   One look for every toggle: Attend ↔ Attending, Join Waitlist ↔ On Waitlist, Requested, and the favourite.
+   Every active state uses the same blue; the icon and the label say which state it is. */
+:root{--tg-bg:light-dark(#ffffff,#1c1c1e);--tg-edge:light-dark(#edf2fa,rgba(255,255,255,.16));--tg-ink:light-dark(#032d60,#f2f4fa);--tg-ic:light-dark(#2654ff,#7d97ff);
+  --tg-on-bg:light-dark(#e9edf9,rgba(38,84,255,.24));--tg-on-ink:light-dark(#2654ff,#9db1ff)}
+.acts .btn,.scacts .btn{height:44px;padding:0 18px 0 14px;border-radius:32px;gap:8px;background:var(--tg-bg)!important;box-shadow:inset 0 0 0 1px var(--tg-edge)!important;color:var(--tg-ink)!important;font-size:15px;font-weight:700;letter-spacing:-.2px}
+.scacts .btn{height:36px;padding:0 16px 0 12px;font-size:14px}
+.acts .btn svg,.scacts .btn svg{color:var(--tg-ic)}
+.acts .btn.gon,.acts .btn.wlb,.acts .favb[aria-pressed=true],.scacts .btn.gon,.scacts .btn.wlb,.scacts .favb[aria-pressed=true]{background:var(--tg-on-bg)!important;box-shadow:none!important;color:var(--tg-on-ink)!important}
+.acts .btn.gon svg,.acts .btn.wlb svg,.acts .favb[aria-pressed=true] svg,.scacts .btn.gon svg,.scacts .btn.wlb svg,.scacts .favb[aria-pressed=true] svg{color:var(--tg-on-ink)}
+.acts .btn.d{color:var(--redt)!important}
+/* icon-only toggle (favourite): a circle of the same height */
+.acts .icb,.acts .favb{width:44px;min-width:44px;padding:0!important;flex:0 0 44px}
+.scacts .icb,.scacts .favb{width:36px;min-width:36px;padding:0!important;flex:0 0 36px}
+/* the favourite on list cards is the same circular toggle (the in-agenda mark stays a plain status) */
+.sc .bm:not(.bmag){width:36px;height:36px;margin:0 2px 0 0;border-radius:18px;background:var(--tg-bg);box-shadow:inset 0 0 0 1px var(--tg-edge);color:var(--tg-ic)}
+.sc .bm:not(.bmag)[aria-pressed=true]{background:var(--tg-on-bg);box-shadow:none;color:var(--tg-on-ink)}
+.sc .bm:not(.bmag) svg{width:20px;height:20px}
+.acts .alink{display:none}
+
+/* ---------- NAVIGATION: five tabs, Ask Agentforce in the middle; search top right (owner decision) ---------- */
+#agacc{display:none!important}
+.tabs .sbtn{display:none!important}
+.tabs{padding:0 var(--bx)}
+.tbar{grid-template-columns:repeat(5,minmax(0,1fr))!important;width:100%!important;height:64px!important;border-radius:32px!important}
+body.tbmin .tab:not([aria-current=page]){display:flex}
+.tab{font-size:10.5px}
+.tabag{color:var(--ink)}
+.tabag .orb{width:27px;height:27px;flex:none;margin-bottom:1px}
+body.agopen .tabag{opacity:0}
+#tsearch{position:fixed;z-index:26;top:calc(env(safe-area-inset-top,0px) + 12px);right:calc(var(--sx,0px) + 16px);width:44px;height:44px;border-radius:22px;border:0;display:grid;place-items:center;color:var(--ink);transition:opacity .25s}
+body.ontoday #tsearch{right:calc(var(--sx,0px) + 16px + var(--hpBig) + 10px);top:calc(env(safe-area-inset-top,0px) + 10px + (var(--hpBig) - 44px)/2)}
+body.ontoday.hbar #tsearch{right:calc(var(--sx,0px) + 16px + var(--hpSmall,32px) + 10px);top:calc(env(safe-area-inset-top,0px) + 14px + (var(--hpSmall,32px) - 44px)/2)}
+body.sheetlg #tsearch,body.ncopen #tsearch,body.spopen #tsearch,body.agopen #tsearch,body.dpopen #tsearch,body.covered #tsearch{opacity:0;pointer-events:none}
+
+/* ---------- AGENT ASTRO: the Agentforce logo (3D, from the Figma "Agentforce" page) ----------
+   Three renders of the same 3D figure: looking forward, and looking left / right (the right one mirrored).
+   The tab shows Astro looking forward; while your finger is on the screen he looks up towards it (see AGENT ASTRO LOOK). Everywhere else the old orb now shows Astro looking forward. */
+:root{--astro-f:url("../assets/astro-front.webp");--astro-l:url("../assets/astro-left.webp");--astro-r:url("../assets/astro-right.webp")}
+.orb{background:var(--astro-f) center/contain no-repeat!important;box-shadow:none!important;border-radius:0!important}
+.orb::after{display:none!important}
+.tabag{gap:2px}
+.tabag .astro{position:relative;width:32px;height:32px;flex:none;perspective:160px;filter:drop-shadow(0 2px 6px rgba(61,74,176,.32))}
+.astro i{position:absolute;inset:0;background:center/contain no-repeat;transform-origin:50% 60%;backface-visibility:hidden;
+  transition:opacity .2s ease,transform .38s cubic-bezier(.2,.9,.25,1)}
+.astro .af{background-image:var(--astro-f)}
+.astro .al{background-image:var(--astro-l);opacity:0;transform:rotateY(28deg)}
+.astro .ar{background-image:var(--astro-r);opacity:0;transform:rotateY(-28deg)}
+.tabag:active .astro{transform:scale(.92);transition:transform .12s}
+@media (prefers-reduced-motion:reduce){.astro i{transition:opacity .15s}body.lk-l .astro .af,body.lk-r .astro .af,.astro .al,.astro .ar{transform:none}}
+
+/* AGENT ASTRO LOOK: driven per frame from JS (no CSS transitions); the side renders sit on top of the forward one */
+.tabag .astro{perspective:110px;transform-style:preserve-3d}
+.astro i{transition:none!important;will-change:transform,opacity}
+.astro .af{z-index:1}.astro .al,.astro .ar{z-index:2}
+/* without the Ask Agentforce bar the blur behind the bottom only needs to cover the tab bar ... */
+#botfade{height:calc(var(--tbb) + 72px)!important;transition:height .35s cubic-bezier(.2,.9,.25,1),opacity .25s}
+/* ... the NOW pill sits right above the tab bar, and while it's showing the blur grows to sit behind it too */
+#tjump.down{bottom:calc(var(--tbb) + 74px)!important}
+body:has(#tjump.on) #botfade{height:calc(var(--tbb) + 128px)!important}
+
+/* EAR FIX: a filter on the container flattens the 3D layers and crops them to the container's own 32px box,
+   so the ears were cut off when Astro tilts up. The shadow now sits on each render, the container is flat and never clips. */
+.tabag .astro{filter:none!important;transform-style:flat!important;overflow:visible!important;contain:none!important}
+.tabag .astro i{filter:drop-shadow(0 2px 6px rgba(61,74,176,.32))}
+
+/* EAR FIX 2: ".al" is also the alert-row class (rounded 22px, padding), which rounded off the left render's corners
+   and with them his ears. The Astro layers never take those styles. */
+.astro i.al,.astro i.af,.astro i.ar{border-radius:0!important;padding:0!important;display:block!important;gap:0!important;clip-path:none!important}

@@ -1,0 +1,785 @@
+/* nav bar */
+#nav{position:fixed;top:0;left:0;right:0;z-index:25;height:calc(env(safe-area-inset-top,0px) + 56px);padding:env(safe-area-inset-top,0px) 16px 0;display:flex;align-items:center;justify-content:center;pointer-events:none}
+#nav::before{content:"";position:absolute;inset:0 0 -24px 0;background:linear-gradient(var(--gbg) 35%,color-mix(in srgb,var(--gbg) 0%,transparent));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(#000 55%,transparent);mask-image:linear-gradient(#000 55%,transparent);opacity:0;transition:opacity .2s}
+body.scrolled #nav::before{opacity:1}
+.ntitle{position:absolute;left:max(20px,env(safe-area-inset-left,0px));bottom:16px;font-size:17px;font-weight:600;opacity:0;transition:opacity .2s;max-width:calc(100% - 200px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body.scrolled .ntitle{opacity:1}
+#dpill{position:absolute;left:auto;right:max(16px,env(safe-area-inset-right,0px));bottom:6px;height:44px;border:0;border-radius:22px;padding:0 12px 0 14px;display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:var(--ink);pointer-events:none;opacity:0;transform:translateY(-6px) scale(.96);transition:opacity .2s,transform .25s cubic-bezier(.2,.9,.3,1.2)}
+#dpill .ds{display:inline-flex;align-items:center;gap:4px;font-size:13px;color:var(--mu)}
+#dpill .ds.now{color:var(--ac)}
+#dpill .nd{width:7px;height:7px;border-radius:4px;background:var(--ac)}
+body.dpill #dpill{opacity:1;transform:none;pointer-events:auto}
+/* the collapsed picker sits on the right of the sticky bar, so the page title stays readable on the left */
+body.dpill .ntitle{opacity:1;max-width:calc(100% - 190px)}
+#dpill .flb2{min-width:18px;height:18px;border-radius:9px;background:var(--acbtn);color:#fff;font-size:12px;font-weight:700;display:inline-grid;place-items:center;padding:0 5px}
+#dm .cmenu .msep{height:8px;background:var(--fill);margin:0}
+#dm{position:fixed;inset:0;z-index:58;display:none}
+#dm.on{display:block}
+#dm .cmenu{position:absolute;left:auto;right:max(16px,env(safe-area-inset-right,0px));transform-origin:calc(100% - 20px) 0;top:calc(env(safe-area-inset-top,0px) + 56px);width:240px;animation:pop .22s cubic-bezier(.2,.9,.3,1.2);transform-origin:20px 0}
+#dm .cmenu button{min-height:52px}
+#dm .cmenu .sub2{display:block;font-size:13px;color:var(--mu);font-weight:500}
+#dm .cmenu .sub2.now{color:var(--ac)}
+.nacts{position:absolute;right:16px;bottom:6px;display:flex;align-items:center;border-radius:22px;pointer-events:auto;height:44px;padding:0 2px}
+.nacts button{height:44px;min-width:44px;border:0;background:none;border-radius:22px;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 10px;font-size:15px;font-weight:600}
+.nacts i{width:.5px;height:22px;background:var(--sep)}
+.nvt{display:inline-flex;align-items:center;gap:2px}
+.nacts{transition:opacity .2s}
+.nacts:empty{opacity:0;pointer-events:none}
+.nacts .favt{color:var(--ink)}
+.nacts .favt[aria-pressed=true]{color:#f5a300}
+/* Favorites is a real switch: sits on the large-title line, then pins into the nav bar once the title scrolls away */
+.lthd{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.favsw{display:inline-flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--ink);cursor:pointer;flex:none;-webkit-user-select:none;user-select:none}
+.favsw .favl{display:inline-flex;align-items:center;gap:5px}
+.favsw .favl .ic{color:var(--mu)}
+.favsw.on .favl .ic{color:#f5a300}
+.favsw .sw{width:51px;height:31px;border-radius:16px}
+.favsw .sw::after{width:27px;height:27px;border-radius:14px;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z' fill='none' stroke='%238e8e93' stroke-width='2' stroke-linejoin='round'/%3E%3Cpath d='M4 3.5l16 17' stroke='%23fff' stroke-width='5' stroke-linecap='round'/%3E%3Cpath d='M4 3.5l16 17' stroke='%238e8e93' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.favsw .sw:checked{background:#f5a300}
+.favsw .sw:checked::after{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 3.5l2.6 5.3 5.9.9-4.25 4.1 1 5.8L12 16.9l-5.25 2.7 1-5.8L3.5 9.7l5.9-.9z' fill='%23f5a300' stroke='%23f5a300' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E")}
+.lthd .favsw{margin:4px 4px 0 0}
+.nacts .favsw{padding:0 7px;height:44px}
+.nacts.fav{opacity:0;pointer-events:none;transform:translateY(-4px);transition:opacity .2s,transform .25s}
+body.favpin .nacts.fav{opacity:1;pointer-events:auto;transform:none}
+body.vtpin .nvt{display:inline-flex}
+.nvt button{min-width:40px;padding:0 8px;color:var(--mu)}
+.nvt button[aria-pressed=true]{color:var(--ac);background:var(--fill)}
+.nvt i{display:none}
+body.vtpin .ntitle{opacity:0}
+@media (max-width:389px){body.vtpin #dpill .dst{display:none}body.vtpin .nacts button{min-width:40px;padding:0 8px}}
+.spin svg{animation:sp .7s linear infinite}
+@keyframes sp{to{transform:rotate(360deg)}}
+main{max-width:520px;margin:0 auto;padding:calc(env(safe-area-inset-top,0px) + 56px) max(16px,env(safe-area-inset-right,0px)) calc(180px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
+.lt{font-size:34px;line-height:1.12;font-weight:700;letter-spacing:-.025em;padding:4px 4px 0}
+.sub{font-size:15px;color:var(--mu);padding:2px 4px 0}
+.ctx{display:flex;flex-wrap:wrap;gap:2px 8px;margin:4px 4px 0}
+.tag{display:inline-flex;align-items:center;gap:5px;font-size:15px;color:var(--mu);white-space:nowrap}
+.tag+.tag::before{content:'·';margin-right:4px}
+.shw{color:var(--mu);font-weight:600}
+/* rule: only things you can tap get a card. Information sits flat on the background, no fill, no chevron */
+.intro{margin:22px 4px 0}
+.intro .lbl{font-size:15px;color:var(--mu);font-weight:600;margin:0}
+.intro .big{margin-top:4px}
+.intro .m{margin-top:6px}
+.facts{display:grid;gap:14px;margin:4px 4px 0}
+.fact{display:flex;gap:12px;align-items:flex-start}
+.fact .fic{flex:none;width:22px;display:grid;place-items:center;color:var(--mu);margin-top:1px}
+.fact .t{font-size:16px}
+.al.note{background:none;padding:4px}
+.sech{font-size:22px;font-weight:700;letter-spacing:-.02em;margin:28px 4px 10px;display:flex;align-items:baseline;gap:6px;flex-wrap:wrap}
+.shr{margin-left:auto;font-size:15px;font-weight:600;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+.shr.late{color:var(--redt)}
+.mfoot{padding:0 4px 2px}
+.agnote{display:flex;gap:10px;align-items:flex-start}
+.orb.xs{width:20px;height:20px;border-radius:10px;margin-top:1px}
+.orb.xs::after{inset:5px}
+.agby{font-size:12px;font-weight:600;color:var(--mu);margin-top:4px;letter-spacing:0}
+.mfoot .m{color:var(--ink);opacity:.72}
+.gh{font-size:15px;font-weight:600;color:var(--mu);margin:22px 0 6px;white-space:nowrap} /* rule: group labels line up with the container's left edge */
+.foot{font-size:13px;color:var(--mu);margin:7px 16px 0;line-height:1.35}
+/* inset grouped */
+.grp{background:var(--cell);border-radius:26px;overflow:hidden}
+.grp+.grp{margin-top:12px}
+.rw{position:relative;display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:11px 16px;text-align:left;background:none;border:0;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.rw+.rw::before{content:"";position:absolute;top:0;left:var(--ins,16px);right:0;border-top:.5px solid var(--sep)}
+.ti .rw+.rw::before,.rw.ti+.rw::before{--ins:58px}
+button.rw:active,.rwm:active{background:var(--fill)}
+.rwm{flex:1;display:block;text-align:left;background:none;border:0;padding:11px 0 11px 16px;margin:-11px 0 -11px -16px;-webkit-touch-callout:none}
+.t{font-size:17px;font-weight:600;line-height:1.25}
+.m{font-size:15px;color:var(--mu);line-height:1.3;margin-top:2px}
+.grow{flex:1}
+.chev{color:var(--gry);opacity:.7}
+.val{color:var(--mu);font-size:17px;white-space:nowrap}
+.tile{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;flex:none;align-self:flex-start;margin-top:1px}
+.tile.r{background:var(--red)}.tile.o{background:var(--ora)}.tile.g{background:var(--grn)}.tile.p{background:var(--pur)}.tile.b{background:var(--ac)}.tile.k{background:var(--gry)}
+.bm{flex:none;width:44px;height:44px;margin-right:-8px;border:0;border-radius:22px;background:none;color:var(--gry);display:grid;place-items:center}
+.bm[aria-pressed=true]{color:var(--heart)} /* favourites are always the same bookmark */
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.chip{display:inline-flex;align-items:center;gap:3px;font-size:13px;font-weight:600;height:24px;padding:0 9px;border-radius:12px;background:var(--fill);color:var(--mu);white-space:nowrap}
+.c-g{background:color-mix(in srgb,var(--grn) 16%,transparent);color:var(--grnt)}.c-p{background:color-mix(in srgb,var(--pur) 16%,transparent);color:var(--purt)}.c-o{background:color-mix(in srgb,var(--ora) 18%,transparent);color:var(--orat)}.c-r{background:color-mix(in srgb,var(--red) 15%,transparent);color:var(--redt)}.c-b{background:var(--acs);color:var(--ac)}
+/* notifications */
+.nstack{position:relative;margin-top:16px}
+.nstack.n2{padding-bottom:12px}
+.nstack.n3{padding-bottom:22px}
+/* cards further down the stack sit deeper: smaller, darker, softer */
+.ghost{position:absolute;height:40px;border-radius:22px;box-shadow:0 0 0 .5px var(--edge)}
+.ghost.g1{left:12px;right:12px;bottom:10px;z-index:1;background:color-mix(in srgb,var(--cell) 90%,#000);box-shadow:0 0 0 .5px var(--edge),0 4px 10px rgba(0,0,0,.10)}
+.ghost.g2{left:26px;right:26px;bottom:0;z-index:0;background:color-mix(in srgb,var(--cell) 80%,#000);box-shadow:0 0 0 .5px var(--edge),0 3px 8px rgba(0,0,0,.08)}
+.nstack.n2 .ghost.g1{bottom:0}
+.nstack .ncard{box-shadow:0 0 0 .5px var(--edge),0 10px 22px -6px rgba(0,0,0,.22)}
+.nwrap{position:relative;z-index:2;border-radius:24px;overflow:visible;touch-action:pan-y} /* the card travels off screen on its own; it isn't clipped to its slot */
+.nact{position:absolute;top:0;bottom:0;width:100%;border-radius:24px;border:0;display:flex;flex-direction:column;justify-content:center;gap:3px;font-size:13px;font-weight:600;color:#fff;padding:0 22px}
+.nact{visibility:hidden}
+.nact.l{left:0;background:var(--acbtn);align-items:flex-start}
+.nact.r{right:0;background:var(--red);align-items:flex-end}
+.nact.r.rd{background:var(--acbtn)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ncard{position:relative;z-index:2;background:var(--cell);border-radius:24px;padding:12px 14px 14px;box-shadow:0 0 0 .5px var(--edge),0 6px 18px rgba(0,0,0,.06);-webkit-user-select:none;user-select:none;will-change:transform;cursor:pointer}
+.nhead{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mu);font-weight:600}
+.nhead .grow{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nic{width:28px;height:28px;border-radius:14px;display:grid;place-items:center;flex:none}
+.nic.o{background:color-mix(in srgb,var(--ora) 18%,transparent);color:var(--orat)}.nic.b{background:var(--acs);color:var(--ac)}.nic.g{background:color-mix(in srgb,var(--grn) 18%,transparent);color:var(--grnt)}.nic.p{background:color-mix(in srgb,var(--pur) 16%,transparent);color:var(--purt)}.nic.k{background:var(--fill);color:var(--mu)}
+.ntext{font-size:16px;line-height:1.38;margin:8px 0 0}
+.ntext b{font-weight:600}
+.nx{position:absolute;top:8px;right:8px;width:36px;height:36px;border:0;border-radius:18px;background:var(--fill);color:var(--mu);display:grid;place-items:center}
+.nmore{display:flex;justify-content:space-between;align-items:center;margin:8px 4px 0;font-size:15px;color:var(--mu)}
+.nmore .lnk{white-space:nowrap;flex:none}
+.caught{display:flex;align-items:center;gap:12px;margin-top:16px;padding:14px 16px;border-radius:24px;background:var(--cell)}
+.caught .nic{width:34px;height:34px;border-radius:17px}
+.nlist .nwrap{border-radius:0}.nlist .nact{border-radius:0}
+.nlist .ncard{box-shadow:none;border-radius:0;padding:14px 16px 14px 30px;cursor:default}
+.nlist .nwrap+.nwrap .ncard{border-top:.5px solid var(--sep)}
+.udot{position:absolute;left:11px;top:22px;width:10px;height:10px;border-radius:5px;background:var(--ac)}
+.nlist .read .ntext{color:var(--mu)}
+.udot2{width:9px;height:9px;border-radius:5px;background:var(--ac);flex:none}
+#nc{position:fixed;inset:0;z-index:55;display:none;overflow-y:auto;overscroll-behavior:contain;padding:calc(env(safe-area-inset-top,0px) + 10px) max(16px,env(safe-area-inset-right,0px)) calc(40px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));background:color-mix(in srgb,var(--gbg) 0%,transparent);-webkit-backdrop-filter:blur(0px);backdrop-filter:blur(0px);transition:background .45s ease,backdrop-filter .45s ease,-webkit-backdrop-filter .45s ease}
+#nc.on{display:block}
+#nc.in{background:color-mix(in srgb,var(--gbg) 58%,transparent);-webkit-backdrop-filter:blur(28px) saturate(170%);backdrop-filter:blur(28px) saturate(170%)}
+.ncin{max-width:520px;margin:0 auto}
+.nctop{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 4px;opacity:0;transform:translateY(-8px);transition:opacity .35s,transform .45s cubic-bezier(.2,.9,.25,1)}
+#nc.in .nctop{opacity:1;transform:none}
+.nctop .lt{padding:0 4px}
+.nccol{display:grid;gap:10px}
+.nccol .ncard{cursor:default}
+body.ncopen .tabs,body.ncopen #nav{opacity:0;pointer-events:none}
+.tabs,#nav{transition:opacity .3s}
+/* alert rows (attention) */
+.al{display:flex;gap:12px;background:var(--cell);border-radius:22px;padding:14px 16px}
+.al .t{font-size:16px}
+.al p{font-size:15px;line-height:1.35;margin-top:2px}
+.al .row{margin-top:10px}
+.stack{display:grid;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+/* buttons */
+.btn{height:50px;padding:0 22px;border-radius:25px;border:0;background:var(--acbtn);color:#fff;font-weight:600;font-size:17px;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap}
+.btn.s{background:var(--fill);color:var(--ink)}
+.btn.d{background:var(--fill);color:var(--redt)}
+.btn.sm{height:36px;min-width:44px;padding:0 15px;font-size:15px;border-radius:18px}
+.btn.w{width:100%}
+.btn:disabled{opacity:.4}
+.lnk{border:0;background:none;color:var(--ac);font-weight:600;font-size:15px;min-height:44px;padding:0 4px}
+/* segmented + chips */
+.segc{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:2px;background:var(--fill);border-radius:20px;padding:3px;height:40px;margin-top:14px}
+.segc button{border:0;background:none;border-radius:17px;font-size:14px;font-weight:600;display:inline-flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;transition:background .2s}
+.segc button[aria-pressed=true]{background:var(--segsel);box-shadow:0 2px 8px rgba(0,0,0,.12),0 0 0 .5px var(--edge)}
+.scr{display:flex;gap:8px;overflow-x:auto;padding:10px 2px 4px;margin:0 -16px;padding-left:16px;padding-right:16px;scrollbar-width:none}
+.scr::-webkit-scrollbar{display:none}
+/* chip bars start on the content edge and snap back to it, never to the screen edge */
+.scr,.agsug{scroll-padding-inline:16px}
+/* chip bars scroll freely: snapping pulled a bar that only just overflows back to the start, so it felt stuck */
+.scr.hs,.agsug{scroll-snap-type:none}
+.cap{flex:none;height:36px;padding:0 14px;border-radius:18px;border:0;background:var(--cell);font-size:15px;font-weight:600;white-space:nowrap}
+.cap[aria-pressed=true]{background:var(--ink);color:var(--gbg)}
+.dot{min-width:18px;height:18px;border-radius:9px;background:var(--red);color:#fff;font-size:12px;font-weight:700;display:inline-grid;place-items:center;padding:0 5px;line-height:1}
+.srch{display:flex;align-items:center;gap:6px;height:40px;border-radius:20px;background:var(--fill);padding:0 12px;margin-top:14px;color:var(--mu)}
+.srch input{flex:1;border:0;background:none;font-size:17px;color:var(--ink);height:100%;outline:none}
+/* widgets */
+.wid{background:var(--cell);border-radius:26px;overflow:hidden}
+.wid .in{padding:16px}
+.wid.hero{background:linear-gradient(150deg,#3552ff,#1a2fb8);color:#fff}
+.wid.hero .m{color:rgba(255,255,255,.82)}
+.big{font-size:30px;line-height:1.08;font-weight:700;letter-spacing:-.025em}
+.lbl{font-size:13px;font-weight:600;color:var(--mu);margin-bottom:3px}
+.bar{height:5px;border-radius:3px;background:var(--fill);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;background:var(--ac);border-radius:3px}
+.route{display:block;width:100%;height:auto;background:var(--cell2)}
+.route text{font-size:12px;font-weight:600;fill:var(--ink);paint-order:stroke;stroke:var(--cell2);stroke-width:4px}
+/* session card: one anatomy (time · title · place · track + status · bookmark), three variants */
+.sc{position:relative;overflow:hidden;touch-action:pan-y;}
+.scf{position:relative;z-index:1;display:flex;align-items:flex-start;width:100%;background:var(--cell);border-radius:inherit;will-change:transform}
+.sc.blk .scf{background:transparent}
+.ssa{position:absolute;top:0;bottom:0;width:100%;display:flex;align-items:center;gap:8px;padding:0 22px;color:#fff;font-size:15px;font-weight:600;visibility:hidden}
+.ssa.l{left:0;background:var(--grn);justify-content:flex-start}
+.ssa.l.off{background:var(--gry)}
+.ssa.r{right:0;background:var(--heart);justify-content:flex-end;flex-direction:row-reverse}
+.ssa .ic{transition:transform .18s}
+.sc.arm .ssa .ic{transform:scale(1.25)}
+.sc.swiping .scm:active,.sc.swiping .scm{background:none!important}
+.sc{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
+.sc-card,.sc-compact{background:var(--cell);border-radius:22px;box-shadow:0 0 0 .5px var(--edge)}
+.scm{flex:1;display:flex;flex-direction:column;align-items:flex-start;text-align:left;background:none;border:0;padding:12px 2px 13px 16px;border-radius:inherit}
+.sc-list .scm:active,.sc-card .scm:active,.sc-compact .scm:active{background:var(--fill)}
+.sct{font-size:13px;font-weight:600;color:var(--mu);font-variant-numeric:tabular-nums;white-space:nowrap}
+.scn{font-size:17px;font-weight:600;line-height:1.25;margin-top:2px}
+.scp{font-size:15px;color:var(--mu);margin-top:1px}
+.sc .chips{margin-top:7px}
+.sc .bm{margin:0 6px 0 0;align-self:center}
+.sc .bm[aria-pressed=true]{color:var(--heart)}
+.sc.cx .scn{text-decoration:line-through;color:var(--mu)}
+.sc.blk{background:transparent;box-shadow:none;border:1.5px dashed var(--sep)}
+.sc-list.blk{border:0}
+.sc-list+.sc-list::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep)}
+/* rule: items combined in one container are separated by a hairline divider (drawn on the card face so swipe layers can't hide it) */
+.sc-list+.sc-list .scf::before{content:"";position:absolute;top:0;left:16px;right:0;border-top:.5px solid var(--sep);z-index:3;pointer-events:none}
+.sc-compact{flex:none;width:100%;height:100%}
+.sc-compact .scn{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
+.sc-compact .chips{flex-wrap:nowrap;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+/* moment: timely context wrapped around a standard card */
+.moment{background:var(--acs);border-radius:28px;padding:14px;display:grid;gap:12px}
+.moment.late{background:color-mix(in srgb,var(--red) 12%,transparent)}
+.moment.free{background:color-mix(in srgb,var(--grn) 13%,transparent)}
+.mhead{padding:2px 4px 0}
+.mhead .m{color:var(--ink);opacity:.72}
+.moment .route{border-radius:18px;background:var(--cell)}
+.moment .route text{stroke:var(--cell)}
+.car{display:grid;grid-auto-flow:column;grid-auto-columns:264px;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;margin:0 -14px;padding:0 14px 2px;scroll-padding:0 14px;scrollbar-width:none}
+.car::-webkit-scrollbar{display:none}
+.carit{display:grid;grid-template-rows:auto 1fr;gap:6px;scroll-snap-align:none start}
+/* carousels inside a moment run edge to edge: one card per swipe, as wide as the tab bar */
+.moment .car{grid-auto-columns:100%;gap:12px;margin:0 -14px;padding:0 0 2px;scroll-padding:0;scroll-snap-type:x mandatory}
+.moment .car .cxl{padding:0 18px 0 20px}
+.moment .car .sc-compact{border-radius:24px}
+/* session cards lock touch to vertical (for their own swipe actions); inside a carousel they must let the row scroll sideways */
+.car .sc,.car .sc *{touch-action:pan-x pan-y}
+.moment .car .sc-compact .scn{-webkit-line-clamp:1;min-height:0}
+.cdots{display:flex;justify-content:center;gap:6px;margin-top:-2px}
+.cdots i{width:6px;height:6px;border-radius:3px;background:var(--mu);opacity:.35;transition:opacity .2s,width .2s}
+.cdots i.on{opacity:.9;width:16px}
+.cxl{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--mu);padding:0 4px 0 6px;min-height:36px}
+.agenda{display:grid;gap:8px;margin-top:16px}
+/* plan timeline */
+.slot{display:grid;grid-template-columns:72px minmax(0,1fr);gap:10px;align-items:start}
+.tm{font-weight:600;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums;padding-top:13px;text-align:right}
+.tm small{display:block;font-weight:400;font-size:13px;color:var(--mu)}
+.pc{background:var(--cell);border-radius:20px;display:block;width:100%;text-align:left;border:0;padding:12px 14px;-webkit-touch-callout:none}
+.pc:active{background:var(--cell2)}
+.pc.blk{background:transparent;border:1.5px dashed var(--sep)}
+.pc.cx .t{text-decoration:line-through;color:var(--mu)}
+.con{margin-left:12px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font-size:15px;color:var(--mu);min-height:30px}
+.ind{margin-left:0}
+/* tab bar */
+.tabs{position:fixed;left:0;right:0;bottom:max(calc(env(safe-area-inset-bottom,0px) - 12px),12px);z-index:30;display:flex;justify-content:center;pointer-events:none}
+.tbar{pointer-events:auto;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:calc(100% - 72px);height:64px;border-radius:32px;padding:4px}
+.tab{white-space:nowrap;position:relative;border:0;background:none;border-radius:28px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;font-size:11px;font-weight:600;letter-spacing:0;color:var(--ink);transition:background .25s,color .25s}
+.tab[aria-current=page]{color:var(--ac);background:var(--fill)}
+.tab .dot{position:absolute;top:5px;left:calc(50% + 7px)}
+/* iOS 26 tab bar minimise-on-scroll: tabs collapse to the active tab (leading), search stays (trailing), the accessory tucks inline between them */
+:root{--sat:env(safe-area-inset-top,0px);--bx:max(16px,calc(50% - 244px));--tbb:max(calc(env(safe-area-inset-bottom,0px) - 12px),12px)}
+.tabs{gap:8px;justify-content:space-between;padding:0 var(--bx)}
+.tbar{transition:width .42s cubic-bezier(.2,.9,.25,1),height .42s cubic-bezier(.2,.9,.25,1),border-radius .42s}
+.sbtn{transition:width .42s cubic-bezier(.2,.9,.25,1),height .42s cubic-bezier(.2,.9,.25,1)}
+body.tbmin .tbar{width:50px;height:50px;border-radius:25px;padding:3px;padding:4px;grid-template-columns:1fr}
+body.tbmin .tab:not([aria-current=page]){display:none}
+body.tbmin .tab{font-size:0;gap:0;border-radius:25px;background:none}
+body.tbmin .tab .dot{top:4px;left:auto;right:4px}
+body.tbmin .sbtn{width:50px;height:50px;border-radius:25px}
+body.tbmin .tab{border-radius:22px}
+body.tbmin .tab svg{width:22px;height:22px}
+body.tbmin .tabs{align-items:flex-end}
+.sbtn{pointer-events:auto;width:64px;height:64px;border-radius:32px;border:0;display:grid;place-items:center;color:var(--ink);flex:none}
+#sp{position:fixed;inset:0;z-index:56;display:none;overflow-y:auto;overscroll-behavior:contain;background:var(--gbg);padding:calc(env(safe-area-inset-top,0px) + 14px) max(16px,env(safe-area-inset-right,0px)) calc(110px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px));opacity:0;transition:opacity .25s}
+#sp.on{display:block}
+#sp.in{opacity:1}
+#sp .spin2{max-width:520px;margin:0 auto}
+#spf{transition:top .28s cubic-bezier(.2,.9,.25,1);position:fixed;left:0;right:0;bottom:max(calc(env(safe-area-inset-bottom,0px) - 12px),12px);z-index:57;display:flex;justify-content:center;gap:8px;padding:0 20px;pointer-events:none}
+body.kbfallback #spf{top:calc(env(safe-area-inset-top,0px) + 10px)!important;bottom:auto!important}
+body.kbfallback.spopen #sp{padding-top:calc(env(safe-area-inset-top,0px) + 80px)}
+body.kbfallback #ag .agfoot{order:-1;padding:6px 0 8px}
+body.kbfallback #ag .agctx{order:-2}
+body.kbfallback #ag .aghd{order:-3}
+body.kbopen #ag .agfoot{padding-bottom:8px}
+body:not(.spopen) #spf{display:none}
+#spf label{pointer-events:auto;flex:1;max-width:440px;display:flex;align-items:center;gap:8px;height:56px;border-radius:28px;padding:0 18px;color:var(--mu)}
+#spf input{flex:1;border:0;background:none;font-size:17px;color:var(--ink);height:100%;outline:none}
+#spf .gb{pointer-events:auto;width:56px;height:56px;border-radius:28px}
+/* active state follows the keyboard: on while it's up, off as soon as it closes */
+#spf label{transition:box-shadow .2s,background .2s,color .2s}
+body.kbopen #spf label{background:var(--cell);color:var(--ac);box-shadow:0 0 0 2px var(--ac),0 8px 24px rgba(0,0,0,.14)}
+@media (pointer:fine){#spf label:focus-within{background:var(--cell);color:var(--ac);box-shadow:0 0 0 2px var(--ac),0 8px 24px rgba(0,0,0,.14)}}
+body.spopen .tabs{opacity:0;pointer-events:none}
+body.spopen .tabs *{pointer-events:none}
+body.ncopen .tabs *{pointer-events:none}
+#fab{position:fixed;left:0;right:0;bottom:calc(max(calc(env(safe-area-inset-bottom,0px) - 12px),12px) + 74px);z-index:29;display:flex;justify-content:center;pointer-events:none;transition:opacity .25s,transform .3s}
+#fab:empty{display:none}
+.fabg{pointer-events:auto;display:flex;align-items:center;height:50px;border-radius:25px;padding:0 4px}
+.fabg button{height:50px;border:0;background:none;border-radius:25px;padding:0 16px;font-size:16px;font-weight:600;display:inline-flex;align-items:center;gap:6px;color:var(--ink);white-space:nowrap}
+.fabg i{width:.5px;height:24px;background:var(--sep)}
+body.spopen #fab,body.ncopen #fab{opacity:0;pointer-events:none}
+body.spopen #fab *,body.ncopen #fab *{pointer-events:none}
+body.hasfab #toast,#toast{bottom:calc(max(calc(env(safe-area-inset-bottom,0px) - 12px),12px) + 134px)}
+.segc.days2{height:44px;border-radius:22px;padding:3px}
+.segc.days2 button{border-radius:19px;font-weight:500;color:var(--ink)}
+.segc.days2 .dl{display:inline-flex;align-items:center;gap:6px;font-size:15px}
+.segc.days2 button[aria-pressed=true]{font-weight:700}
+.segc.days2 .nd{width:7px;height:7px;border-radius:4px;background:var(--ac);flex:none}
+.segc.days2 .d-now .dl{color:var(--ac)}
+.segc.days2 .d-past .dl{color:var(--mu);opacity:.7}
+.segc.days2 .d-past[aria-pressed=true] .dl{opacity:1}
+.phead{display:flex;align-items:center;gap:10px}
+.vt{display:flex;background:var(--fill);border-radius:18px;padding:2px;flex:none}
+.vt button{width:44px;height:34px;border:0;background:none;border-radius:16px;display:grid;place-items:center;color:var(--mu)}
+.vt button[aria-pressed=true]{background:var(--segsel);color:var(--ink);box-shadow:0 1px 4px rgba(0,0,0,.12)}
+.tl{--rail:52px;position:relative;margin-top:18px}
+.hr{position:absolute;left:0;right:0;border-top:.5px solid var(--sep)}
+.hr span{position:absolute;left:0;top:-9px;font-size:12px;font-weight:600;color:var(--mu);background:var(--gbg);padding-right:6px;font-variant-numeric:tabular-nums}
+.ev{position:absolute;display:flex;flex-direction:column;align-items:flex-start;gap:1px;overflow:hidden;text-align:left;border:0;border-radius:12px;background:var(--cell);box-shadow:0 0 0 .5px var(--edge),0 2px 6px rgba(0,0,0,.05);padding:6px 9px;z-index:2;-webkit-touch-callout:none}
+.ev:active{background:var(--cell2)}
+.ev .sct{font-size:12px}
+.ev .scn{font-size:14px;line-height:1.2;margin:0;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.ev .scp{font-size:13px}
+.ev .chips{margin-top:4px}
+.ev.blk{background:color-mix(in srgb,var(--cell) 50%,transparent);border:1.5px dashed var(--sep);box-shadow:none}
+.ev.short .scn{-webkit-line-clamp:1}
+.ev.cx .scn{text-decoration:line-through;color:var(--mu)}
+.ev.ov{box-shadow:0 0 0 2px var(--red)}
+.wk{position:absolute;left:var(--rail);right:0;z-index:1;border-left:3px dotted var(--gry);padding:2px 8px;font-size:12px;font-weight:600;color:var(--mu);display:flex;align-items:flex-start}
+.wk span{display:inline-flex;align-items:center;gap:3px;white-space:nowrap}
+.wk.bad{border-left-color:var(--ora);background:color-mix(in srgb,var(--ora) 14%,transparent);color:var(--orat);z-index:3;border-radius:0 8px 8px 0}
+.nowl{position:absolute;left:var(--rail);right:0;border-top:2px solid var(--red);z-index:4;pointer-events:none}
+.nowl::before{content:"";position:absolute;left:-5px;top:-6px;width:10px;height:10px;border-radius:5px;background:var(--red)}
+.nowl span{position:absolute;right:0;top:-20px;font-size:12px;font-weight:700;color:var(--redt);background:var(--gbg);padding:0 4px;border-radius:4px}
+.tlnote{background:color-mix(in srgb,var(--ora) 12%,transparent);border-radius:16px;margin-top:14px;font-size:14px;gap:8px;color:var(--ink)}
+.tlnote .ic{color:var(--orat)}
+.ssa{display:none!important}
+.sc{touch-action:auto}
+/* stretched agenda (favorites on) */
+.fsnote{font-size:13px;color:var(--mu);margin:14px 4px 0}
+.fstack{margin-top:6px}
+.fsc{display:grid;grid-template-columns:52px minmax(0,1fr);margin-top:10px}
+.fst{font-size:12px;font-weight:600;color:var(--mu);font-variant-numeric:tabular-nums;padding-top:8px}
+.fsb{min-width:0}
+.ev.fsev{position:relative;left:auto;top:auto;width:100%;height:auto;min-height:58px;margin-bottom:6px}
+.ev.fsev .scn{-webkit-line-clamp:2}
+.fsalt{position:relative;margin:2px 0 4px 10px;padding-left:16px}
+.fsalt::before{content:"";position:absolute;left:0;top:-6px;bottom:10px;border-left:2px dashed color-mix(in srgb,var(--ac) 55%,transparent)}
+.fsalt.solo{margin-left:0;padding-left:0}.fsalt.solo::before{display:none}
+.fsl{font-size:12px;font-weight:600;color:var(--ac);margin:4px 0 6px}
+.fswk{margin:2px 0 0 52px;padding:2px 8px;border-left:3px dotted var(--gry);font-size:12px;font-weight:600;color:var(--mu);display:flex;align-items:center;gap:4px}
+.fswk.bad{border-left-color:var(--ora);color:var(--orat);background:color-mix(in srgb,var(--ora) 14%,transparent);border-radius:0 8px 8px 0}
+#main .tl.fstack .nowl{position:relative;left:0;width:auto;height:22px;margin:10px 0 0}
+#main .tl.fstack .nowl span{top:0}
+/* large titles no longer collapse into the nav, so they don't need the nav's height reserved above them: just the safe area and a breath */
+body:not(.ontoday) main{padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
+.wk.bad{cursor:pointer}
+.gapb{position:absolute;left:calc(var(--rail) + 4px);right:4px;z-index:1;border:1.5px dashed var(--sep);background:none;border-radius:12px;color:var(--ac);font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:4px}
+.gapb:active{background:var(--fill)}
+.ncacts{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0 0 2px}
+.endnote{text-align:center;padding:28px 24px 8px;color:var(--mu)}
+.endnote .ic2{display:inline-grid;place-items:center;width:40px;height:40px;border-radius:20px;border:1.5px solid var(--sep);color:var(--mu);margin-bottom:8px}
+.endnote .t{color:var(--mu)}
+#demob{position:fixed;left:0;top:0;touch-action:none;z-index:95;width:34px;height:34px;border-radius:17px;border:0;background:#000;display:grid;place-items:center;opacity:.82;box-shadow:0 0 0 1.5px rgba(255,255,255,.35),0 4px 12px rgba(0,0,0,.3);cursor:pointer}
+#demob.dragging{opacity:1;cursor:grabbing;box-shadow:0 0 0 1.5px rgba(255,255,255,.5),0 10px 24px rgba(0,0,0,.4)}
+#demob.hasnew::after{content:'';position:absolute;top:-1px;right:-1px;width:10px;height:10px;border-radius:5px;background:var(--red);box-shadow:0 0 0 2px var(--gbg)}
+body.spopen #demob,body.ncopen #demob{opacity:.4}
+.hs{overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;cursor:grab}
+.hs>*{scroll-snap-align:none start}
+.hs.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}
+.moment .hs.fr,.moment .hs.fl{-webkit-mask-image:none;mask-image:none}
+/* Rule: an edge fade never runs past the row's own margin (--fade = the side padding), so content inside the margin is never faded,
+   and it never fades to nothing: what runs off the edge stays visible at 35% */
+.hs{--fade:16px}
+.hs.fr{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - var(--fade)),rgb(0 0 0 / .35));mask-image:linear-gradient(90deg,#000 calc(100% - var(--fade)),rgb(0 0 0 / .35))}
+.hs.fl{-webkit-mask-image:linear-gradient(90deg,rgb(0 0 0 / .35),#000 var(--fade));mask-image:linear-gradient(90deg,rgb(0 0 0 / .35),#000 var(--fade))}
+.hs.fl.fr{-webkit-mask-image:linear-gradient(90deg,rgb(0 0 0 / .35),#000 var(--fade),#000 calc(100% - var(--fade)),rgb(0 0 0 / .35));mask-image:linear-gradient(90deg,rgb(0 0 0 / .35),#000 var(--fade),#000 calc(100% - var(--fade)),rgb(0 0 0 / .35))}
+/* Agentforce: tab-bar accessory + full-page conversation */
+.orb{width:30px;height:30px;border-radius:15px;flex:none;background:radial-gradient(circle at 32% 30%,#fff 0 9%,transparent 10%),conic-gradient(from 210deg,#3552ff,#7a5cff,#00b3a4,#3552ff);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35);position:relative}
+.orb::after{content:"";position:absolute;inset:8px;border-radius:50%;background:radial-gradient(circle,rgba(255,255,255,.9),rgba(255,255,255,0) 70%)}
+.orb.lg{width:56px;height:56px;border-radius:28px}
+.orb.lg::after{inset:14px}
+#agacc{position:fixed;left:0;right:0;bottom:calc(var(--tbb) + 74px);z-index:31;display:flex;justify-content:center;padding:0 var(--bx);pointer-events:none;transition:opacity .25s,bottom .42s cubic-bezier(.2,.9,.25,1),padding .42s cubic-bezier(.2,.9,.25,1)}
+body.tbmin #agacc{bottom:var(--tbb);padding:0 calc(var(--bx) + 58px)}
+
+#agacc .agbox{pointer-events:auto;width:100%;border-radius:25px;overflow:hidden;display:flex;flex-direction:column;transition:border-radius .42s cubic-bezier(.2,.9,.25,1)}
+#agacc .agbox>button{pointer-events:auto;display:flex;align-items:center;gap:10px;height:50px;width:100%;flex:none;border:0;background:none;border-radius:25px;padding:0 16px 0 10px;text-align:left;color:var(--ink)}
+#agacc .agt{font-size:16px;font-weight:600;white-space:nowrap}
+#agacc .agrot{position:relative;flex:1;height:22px;overflow:hidden}
+#agacc .agrot>span{position:absolute;left:0;right:0;top:0;line-height:22px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:transform .45s cubic-bezier(.2,.9,.25,1),opacity .35s}
+#agacc .agt2{transform:translateY(100%);opacity:0;font-size:15px;font-weight:400;font-style:italic;color:var(--mu)}
+body.tbmin #agacc.hint .agt,body.hasfab #agacc.hint .agt{transform:none;opacity:1}
+body.tbmin #agacc.hint .agt2,body.hasfab #agacc.hint .agt2{transform:translateY(100%);opacity:0}
+#agacc.hint .agt{transform:translateY(-100%);opacity:0}
+#agacc.hint .agt2{transform:none;opacity:1}
+body.hasfab:not(.tbmin) #agacc{justify-content:flex-start}
+body.hasfab:not(.tbmin) #agacc .agbox{width:50px}body.hasfab:not(.tbmin) #agacc .agbox>button{width:50px;padding:0;justify-content:center}
+body.hasfab:not(.tbmin) #agacc .agrot{display:none}
+body.hasfab.tbmin #fab{justify-content:center;padding:0 var(--bx)}
+body.hasfab.tbmin .fabg{flex:0 1 auto}
+body.hasfab:not(.tbmin) #fab{justify-content:flex-start;padding-left:calc(max(16px,calc(50% - 244px)) + 58px);padding-right:max(16px,calc(50% - 244px))}
+body.hasfab .fabg{max-width:none}
+body.hasfab:not(.tbmin) .fabg{flex:1;max-width:340px;justify-content:space-around}
+body.hasfab .fabg button{padding:0 10px;font-size:15px}
+#fab{bottom:calc(max(calc(env(safe-area-inset-bottom,0px) - 12px),12px) + 74px)}
+body.spopen #agacc,body.ncopen #agacc,body.agopen #agacc{opacity:0;pointer-events:none}
+body.spopen #agacc *,body.ncopen #agacc *,body.agopen #agacc *{pointer-events:none}
+#ag{position:fixed;inset:0;z-index:57;display:none;flex-direction:column;background:var(--gbg);opacity:0;transform:translateY(24px);transition:opacity .28s,transform .38s cubic-bezier(.2,.9,.25,1)}
+#ag.on{display:flex}
+#ag.in{opacity:1;transform:none}
+#ag.morph{transition:none;opacity:1;transform:none}
+.aghd{display:flex;align-items:center;gap:10px;padding:calc(env(safe-area-inset-top,0px) + 10px) 16px 8px}
+.aghd .grow .t{font-size:17px}
+.agctx{margin:0 16px;display:flex;align-items:center;gap:8px;font-size:13px;color:var(--mu);padding:8px 12px;border-radius:14px;background:var(--fill)}
+.agctx b{color:var(--ink);font-weight:600}
+.agctx>span{flex:1}
+.agctx button{flex:none;margin-left:auto;border:0;background:none;color:var(--ac);font-weight:600;font-size:13px;min-height:32px;white-space:nowrap}
+#agmsgs{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:12px 16px 12px}
+.agin{max-width:520px;margin:0 auto;display:grid;gap:12px}
+.bub{max-width:86%;padding:10px 14px;border-radius:20px;font-size:16px;line-height:1.4}
+.bub.me{justify-self:end;background:var(--acbtn);color:#fff;border-bottom-right-radius:6px}
+.bub.ai{justify-self:start;background:var(--cell);border-bottom-left-radius:6px;box-shadow:0 0 0 .5px var(--edge)}
+.bub.ai p+p{margin-top:8px}
+.bub.ai ul{margin:6px 0 0;padding-left:20px}
+.bub.ai .stack{margin-top:10px}
+.bub.ai .row{margin-top:10px}
+.bub.ai .route{border-radius:14px;margin-top:10px}
+.used{font-size:12px;color:var(--mu);margin-top:8px;display:flex;align-items:center;gap:4px}
+.typing{display:inline-flex;gap:4px;padding:14px 16px}
+.typing i{width:7px;height:7px;border-radius:4px;background:var(--gry);animation:tb 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes tb{0%,60%,100%{opacity:.3;transform:none}30%{opacity:1;transform:translateY(-3px)}}
+.agwel{text-align:center;padding:18px 10px 4px}
+.agwel .orb{margin:0 auto 10px}
+.agfoot{padding:6px 0 calc(max(env(safe-area-inset-bottom,0px),10px) + 4px)}
+.agsug{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 8px;scrollbar-width:none}
+.agsug::-webkit-scrollbar{display:none}
+.agsug button{flex:none;border:0;border-radius:18px;background:var(--cell);box-shadow:0 0 0 .5px var(--edge);padding:0 14px;height:38px;font-size:15px;font-weight:500;white-space:nowrap}
+.agbar{display:flex;gap:8px;padding:0 16px;max-width:552px;margin:0 auto}
+/* filters live on the chip they filter: the selected Sessions or Demos chip carries its own filter control */
+.cap.hasf{display:inline-flex;align-items:center;gap:0;padding-right:10px}
+.capf{display:inline-flex;align-items:center;gap:5px;margin-left:9px;padding-left:9px;height:20px;border-left:1px solid color-mix(in srgb,currentColor 35%,transparent)}
+.capn{min-width:18px;height:18px;border-radius:9px;background:var(--acbtn);color:#fff;font-size:12px;font-weight:700;display:inline-grid;place-items:center;padding:0 5px;line-height:1}
+.agbar label{flex:1;display:flex;align-items:center;height:50px;border-radius:25px;padding:0 6px 0 18px}
+.agbar input{flex:1;border:0;background:none;font-size:17px;color:var(--ink);outline:none;height:100%}
+.agbar .send{width:38px;height:38px;border-radius:19px;border:0;background:var(--acbtn);color:#fff;display:grid;place-items:center}
+.agbar .send:disabled{opacity:.35}
+.askrow{display:flex;align-items:center;gap:10px;width:100%;border:0;background:var(--cell);border-radius:18px;padding:10px 14px;margin-top:12px;text-align:left;box-shadow:0 0 0 .5px var(--edge)}
+.askrow .orb{width:26px;height:26px}
+@media (prefers-reduced-motion:reduce){#ag{transition:none}.typing i{animation:none}}
+/* Home: notifications recede into a lower layer as the day's content slides up over them */
+html.snap{scroll-snap-type:y proximity}
+html.snap body{scroll-snap-type:none}
+.snap0{position:absolute;top:0;left:0;width:1px;height:1px;scroll-snap-align:start}
+/* a 1px marker instead of the whole homebody: a tall snap area makes browsers pull back from the bottom edge */
+.snap1{position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none;scroll-snap-align:start;scroll-margin-top:calc(var(--barH) - 1px)}
+:root{--heroH:calc(env(safe-area-inset-top,0px) + 290px);--barH:calc(env(safe-area-inset-top,0px) + 64px)}
+.nlayer{position:sticky;top:calc(var(--barH) + 8px);z-index:0;transform-origin:50% 0;will-change:transform,opacity}
+.homebody{position:relative;z-index:1;background:var(--gbg);margin:14px -16px 0;padding:2px 16px 0;border-radius:30px 30px 0 0;box-shadow:0 -10px 24px -14px rgba(0,0,0,.18)}
+.homebody>.sech:first-child,.homebody>.wid:first-child{margin-top:14px}
+#npill{position:absolute;left:max(16px,env(safe-area-inset-left,0px));bottom:6px;height:40px;border:0;border-radius:20px;padding:0 14px 0 10px;display:flex;align-items:center;gap:8px;font-size:15px;font-weight:600;color:var(--ink);pointer-events:none;opacity:0;transform:translateY(-6px) scale(.96);transition:opacity .2s,transform .25s cubic-bezier(.2,.9,.3,1.2)}
+#npill .bdot{position:relative;display:grid;place-items:center}
+#npill .bdot::after{content:"";position:absolute;top:-1px;right:-2px;width:9px;height:9px;border-radius:5px;background:var(--red);box-shadow:0 0 0 2px var(--cell)}
+body.npill #npill{opacity:1;transform:none;pointer-events:auto}
+body.npill .ntitle{opacity:0}
+@media (prefers-reduced-motion:reduce){html.snap{scroll-snap-type:none}}
+.ehero{position:relative;z-index:0;height:var(--heroH);margin:calc(-1 * (env(safe-area-inset-top,0px) + 56px)) -16px -18px;color:#fff;text-align:left}
+.ehero .bart{-webkit-mask-image:linear-gradient(#000 72%,transparent);mask-image:linear-gradient(#000 72%,transparent)}
+.ehero .eb-mt,.ehero .eb-st{transition:opacity .25s}
+.ehero .eb-tx{bottom:62px;left:20px;right:20px}
+.ehero .eb-nm{margin:0}
+.ehero .eb-av{top:calc(env(safe-area-inset-top,0px) + 12px);left:16px;border:0;cursor:pointer}
+:root{--hpBig:48px;--hpSmall:36px}
+#hprof{position:fixed;z-index:26;top:calc(env(safe-area-inset-top,0px) + 10px);right:max(16px,env(safe-area-inset-right,0px));width:var(--hpBig);height:var(--hpBig);border-radius:50%;border:0;cursor:pointer;display:none;place-items:center;font-size:17px;font-weight:700;color:#fff;background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45),0 4px 14px rgba(0,10,60,.25);transition:width .3s cubic-bezier(.2,.9,.25,1),height .3s cubic-bezier(.2,.9,.25,1),top .3s cubic-bezier(.2,.9,.25,1),font-size .3s,background .3s,box-shadow .3s}
+body.ontoday #hprof{display:grid}
+body.hbar #hprof{width:var(--hpSmall);height:var(--hpSmall);top:calc(env(safe-area-inset-top,0px) + 14px);font-size:14px;background:linear-gradient(150deg,#3552ff,#5b3fd9);box-shadow:none}
+#hprof .dot{position:absolute;top:-4px;right:-5px;box-shadow:0 0 0 2px #2a3be0;transition:box-shadow .3s}
+body.hbar #hprof .dot{box-shadow:0 0 0 2px var(--gbg);transform:scale(.9)}
+body.sheetlg #hprof,body.ncopen #hprof,body.spopen #hprof,body.agopen #hprof{opacity:0;pointer-events:none}
+.hbsp{flex:none;width:var(--hpSmall)}
+.eb-prof{position:absolute;top:calc(env(safe-area-inset-top,0px) + 10px);right:16px;width:48px;height:48px;border-radius:24px;border:0;cursor:pointer;display:grid;place-items:center;font-size:17px;font-weight:700;color:#fff;background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45),0 4px 14px rgba(0,10,60,.25)}
+.eb-prof .dot{position:absolute;top:-3px;right:-4px;box-shadow:0 0 0 2px #2a3be0}
+body.herocov .ehero .eb-prof{opacity:0;pointer-events:none;transition:opacity .2s}
+.eb-mini{width:24px;height:24px;border-radius:12px;background:rgba(255,255,255,.3);display:grid;place-items:center;font-size:11px;font-weight:700;margin-left:-6px}
+.ehero .eb-more{padding-left:10px;gap:8px;top:calc(env(safe-area-inset-top,0px) + 14px);right:16px;border:0;color:#fff;cursor:pointer}
+body.herocov .ehero .eb-more{opacity:0;pointer-events:none;transition:opacity .2s}
+.bart{position:absolute;inset:0;width:100%;height:100%}
+.eb-tx{position:absolute;left:18px;right:18px;bottom:16px;display:flex;flex-direction:column;gap:1px;text-shadow:0 1px 8px rgba(0,10,60,.35)}
+.eb-st{font-size:14px;font-weight:600;opacity:.9}
+.eb-nm{font-size:32px;line-height:1.08;font-weight:800;letter-spacing:-.025em}
+.eb-mt{font-size:14px;font-weight:500;opacity:.92;display:inline-flex;align-items:center;gap:4px;flex-wrap:wrap}
+.eb-av{position:absolute;top:14px;left:16px;width:36px;height:36px;border-radius:18px;background:rgba(255,255,255,.22);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);display:grid;place-items:center;font-size:14px;font-weight:700;color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.eb-more{position:absolute;top:16px;right:14px;display:inline-flex;align-items:center;gap:5px;height:32px;padding:0 12px;border-radius:16px;background:rgba(255,255,255,.18);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);font-size:13px;font-weight:600}
+.hubhd{display:flex;align-items:center;gap:14px;padding:4px 4px 0}
+.eb-av.lg{position:static;width:56px;height:56px;border-radius:28px;font-size:20px;background:linear-gradient(150deg,#3552ff,#5b3fd9);flex:none}
+.qr{width:150px;height:150px;fill:var(--ink);shape-rendering:crispEdges;background:#fff;padding:8px;border-radius:12px;box-shadow:0 0 0 .5px var(--edge)}
+/* sticky section headers: once pinned, the header and the top bar share ONE material (the same scroll-edge blur), running from the screen edge down to just below the header */
+:root{--navh:calc(env(safe-area-inset-top,0px) + 52px)}
+/* rule: every large section header (.sech) is sticky and hands over to the next one */
+#main .sech,#main .gh{position:sticky;top:0;z-index:6;background:none}
+#main .sech{margin:calc(18px - var(--navh)) -16px 6px;padding:calc(var(--navh) + 10px) 16px 8px;flex-wrap:nowrap;pointer-events:none}
+#main .gh{margin:calc(12px - var(--navh)) -16px 0;padding:calc(var(--navh) + 10px) 16px 6px;pointer-events:none}
+#main .sech *,#main .gh *{pointer-events:auto}
+#main .sech>span:first-child{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:1}
+#main .sech .shr{flex:none}
+#main .sech::before,#main .gh::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-18px;z-index:-1;opacity:0;transition:opacity .15s;
+  background:linear-gradient(var(--gbg) calc(100% - 46px),color-mix(in srgb,var(--gbg) 0%,transparent));
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+  -webkit-mask-image:linear-gradient(#000 calc(100% - 30px),transparent);mask-image:linear-gradient(#000 calc(100% - 30px),transparent);pointer-events:none}
+#main .sech.stuck::before,#main .gh.stuck::before{opacity:1}
+body.hstuck #nav::before{opacity:0}
+.btn.gon{background:color-mix(in srgb,var(--grn) 18%,transparent);color:var(--grnt)}
+/* Home compact bar: once the hero scrolls away, the event title (same collapsed size as the other tabs) and your profile stay on top. Tap the title to go back. */
+#hbar{position:fixed;left:0;right:0;top:0;z-index:24;height:var(--barH);padding:env(safe-area-inset-top,0px) max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));display:flex;align-items:center;gap:12px;opacity:0;transform:translateY(-8px);pointer-events:none;transition:opacity .22s,transform .3s cubic-bezier(.2,.9,.25,1)}
+#hbar::before{content:"";position:absolute;inset:0 0 -22px 0;z-index:-1;background:linear-gradient(var(--gbg) calc(100% - 30px),color-mix(in srgb,var(--gbg) 0%,transparent));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(#000 calc(100% - 22px),transparent);mask-image:linear-gradient(#000 calc(100% - 22px),transparent)}
+body.hbar #hbar{opacity:1;transform:none;pointer-events:auto}
+#hbar .hbt{flex:1;min-width:0;border:0;background:none;padding:0 0 0 4px;text-align:left;font-size:17px;line-height:1.25;font-weight:600;letter-spacing:-.01em;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;cursor:pointer}
+#hbar .hbp{position:relative;flex:none;width:44px;height:44px;border-radius:22px;border:0;display:grid;place-items:center;font-size:16px;font-weight:700;color:#fff;background:linear-gradient(150deg,#3552ff,#5b3fd9);cursor:pointer}
+#hbar .hbp .dot{position:absolute;top:-3px;right:-4px;box-shadow:0 0 0 2px var(--gbg)}
+body.hbar #nav::before{opacity:0!important}
+body.hbar #nav .ntitle,body.hbar #npill{opacity:0!important;pointer-events:none!important}
+body.hbar.hstuck #hbar::before{background:var(--gbg);-webkit-mask-image:none;mask-image:none;bottom:0;-webkit-backdrop-filter:none;backdrop-filter:none}
+#homebody .sech{top:calc(var(--barH) - var(--navh))}
+.pfil .cap{display:inline-flex;align-items:center;gap:5px}
+.pdiv{flex:none;width:1px;height:22px;align-self:center;background:var(--sep);margin:0 4px}
+.pfn{font-size:12px;font-weight:700;opacity:.7}
+.daynav{display:flex;flex-direction:column;align-items:center;gap:8px;color:var(--mu);text-align:center}
+.daynav.next{padding:28px 12px 8px}
+.daynav.prev{padding:10px 12px 0}
+.daynav.prev .ic{transform:rotate(180deg)}
+.daynav .btn{gap:6px}
+.daynav .m{font-size:13px;font-weight:600}
+.daynav .dnl{width:36px;height:4px;border-radius:2px;background:var(--sep)}
+.daynav.prev{flex-direction:column-reverse}
+.daynav .nd{display:inline-block;width:7px;height:7px;border-radius:4px;background:var(--ac)}
+.flsum{display:flex;align-items:center;gap:8px;margin-top:12px}
+.flsum-b{flex:1;min-width:0;display:flex;align-items:center;gap:8px;height:36px;padding:0 14px;border:0;border-radius:18px;background:var(--acs);color:var(--ac);font-size:15px;font-weight:600;text-align:left}
+.flsum-b span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ck{width:22px;display:grid;place-items:center;color:var(--ac)}
+/* session page: Agentforce prompts at the very end, where the grown tab-bar prompts used to appear */
+/* Explore: the day lives in the same chip bar as the type, after a divider */
+.dcap{display:inline-flex;align-items:center;gap:6px}
+.dsel{gap:4px;background:var(--cell);color:var(--ink)}
+.dsel .ic{opacity:.6}
+.daybtn{border:0;background:none;padding:0;margin:0;font:inherit;letter-spacing:inherit;color:inherit;display:inline-flex;align-items:center;gap:6px;cursor:pointer;text-align:left}
+.daybtn .ud{color:var(--mu);flex:none}
+/* only the pinned day title is a control: chevrons and the day menu appear there; other day titles are plain text */
+/* every day title carries its day-menu chevron, so nothing appears or disappears while headers push each other */
+/* the chevrons sit in a small filled circle so the day reads as a control */
+.daybtn .ud{width:26px;height:26px;padding:5px;border-radius:13px;background:var(--fill);color:var(--ink);box-sizing:border-box}
+.nowj{display:inline-flex;visibility:hidden;margin-left:auto;align-self:center;height:30px;border:0;border-radius:15px;padding:0 11px 0 9px;gap:5px;align-items:center;background:var(--acs);color:var(--ac);font-size:13px;font-weight:700;letter-spacing:.04em;flex:none}
+/* controls are always laid out (hidden) so a header never changes height when they appear */
+#main .dayh .nowj{display:none}
+/* NOW is a single control fixed at the pinned header's spot: it stays put and only changes state (arrow up, arrow down, live) */
+#nowfix{position:fixed;right:16px;z-index:14;visibility:visible;display:none}
+body.xnow.bigtitle:not(.dpopen):not(.agopen):not(.spopen):not(.ncopen) #nowfix{display:inline-flex}
+/* tappable: a filled button; live: plain text, nothing to tap */
+.nowj:not(.live){background:var(--acbtn);color:#fff;box-shadow:0 2px 8px color-mix(in srgb,var(--acbtn) 35%,transparent);cursor:pointer}
+.nowj.live{background:none;box-shadow:none;padding-right:2px;cursor:default}
+.nowj .nd{width:7px;height:7px;border-radius:4px;background:var(--ac)}
+body.xnow #tjump{display:none!important}
+.dml{font-size:15px;font-weight:500;color:var(--mu);margin-left:12px}
+.dml.now{color:var(--ac);font-weight:600}
+.daybtn:active{opacity:.6}
+/* the grip lives inside the content column, on the cards' right edge, not on the window edge */
+#dm.on~#qs{display:none}
+#qs{position:fixed;right:var(--bx);width:34px;z-index:96; /* above the demo button, which sits on the same edge */opacity:0;pointer-events:none;transition:opacity .25s;touch-action:none}
+#qs.on{opacity:1;pointer-events:none}
+/* only the grip itself takes touches (no full-height strip), so it never steals taps from NOW or other controls near the edge */
+#qs.on .qsth{pointer-events:auto;touch-action:none}
+/* the push between day titles starts only when the labels nearly touch: the title's box ends 30px higher (negative bottom margin),
+   so it stays pinned 30px longer; the content below gets that space back as padding, so nothing in the list moves */
+#main .alld .sech.dayh{margin-bottom:-24px}
+/* time labels in the all-days list are sticky too: they pin right under the day title (its height, set from JS), with a little air,
+   and the next time label pushes the previous one away. The day title's background runs on behind them. */
+#main .alld .gh{position:sticky!important;top:var(--dhH,calc(var(--navh) + 48px));z-index:6;margin:18px -16px 0!important;padding:6px 16px 6px!important}
+#main .alld .gh::before{display:block!important;content:"";position:absolute;left:0;right:0;top:-24px;bottom:-26px;z-index:-1;opacity:0;transition:opacity .15s;background:linear-gradient(var(--gbg) calc(100% - 30px),color-mix(in srgb,var(--gbg) 0%,transparent));-webkit-mask-image:none!important;mask-image:none!important;-webkit-backdrop-filter:none;backdrop-filter:none;pointer-events:none}
+.ghsec{position:relative}
+#main .alld .gh.ghs::before{opacity:1}
+/* scrims never wait for JS: a time label always carries a solid backing right behind itself (invisible on the page background when it isn't pinned),
+   and the pinned day title's scrim is solid down to its edge with no fade or transition, so fast scrolling can't show content through them.
+   Only the soft fade under a pinned time label is class-driven. */
+#main .alld .gh::before{top:0!important;bottom:0!important;opacity:1!important;background:var(--gbg)!important;transition:none!important}
+#main .alld .gh::after{content:"";position:absolute;left:0;right:0;top:100%;height:26px;z-index:-1;pointer-events:none;opacity:0;background:linear-gradient(var(--gbg),color-mix(in srgb,var(--gbg) 0%,transparent))}
+#main .alld .gh.ghs::after{opacity:1}
+/* the day title's scrim is always on (no JS class, so it can't lag on a fast scroll); it starts where the chip row ends when pinned,
+   which in the list is just below the previous day's end marker, so nothing above the title is hidden. Time labels tuck 1px under it: no hairline gap. */
+#main .alld .sech.dayh::before{top:calc(var(--navh) - 18px)!important;opacity:1!important}
+#main .alld .gh::before{top:-1px!important}
+/* no bookmark in the detail page's top bar: the page title stays centred on its own */
+#dptr .dpfav{display:none!important}
+/* Scheduling conflict as two places: Favorites on top, your agenda at the bottom, a divider with a swap control between.
+   Drag a card across the divider (or tap the swap control) and the two trade places. */
+.chstack.chswap{display:flex!important;flex-direction:column;padding:0!important;gap:0;margin:0}
+.chzone{border-radius:28px;padding:10px 10px 10px;transition:background .25s,box-shadow .25s}
+.chzone.zfav{background:none;box-shadow:none;padding:0}
+.zfav .chzl{color:var(--mu)!important;margin:4px 6px 8px}
+.chzone.zfav.hot{box-shadow:inset 0 0 0 2px var(--sep);border-radius:24px}
+.chzone.zag{background:color-mix(in srgb,var(--grn) 12%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--grn) 40%,transparent)}
+.chzone.zag.hot{box-shadow:inset 0 0 0 3px var(--grn)}
+.chzl{display:flex;align-items:center;gap:6px;margin:2px 6px 8px;font-size:13px;font-weight:700;letter-spacing:.02em}
+.zfav .chzl{color:var(--ac)}.zag .chzl{color:var(--grnt)}
+.chslot{position:relative;min-height:96px}
+.chswap .chc{opacity:1!important;filter:none!important;z-index:1;touch-action:none;cursor:grab;transition:none!important;-webkit-user-select:none;user-select:none}
+.chswap .chc>*{opacity:1!important}
+.chswap .chc.lift{z-index:5;cursor:grabbing;box-shadow:0 0 0 .5px var(--edge),0 18px 40px -10px rgba(0,0,0,.35)!important}
+.chswap .chlab{margin-bottom:4px}
+.chdiv{display:flex;align-items:center;gap:10px;padding:10px 6px}
+.chdiv i{flex:1;height:0;border-top:2px dashed var(--sep)}
+.chswapb{width:40px;height:40px;border-radius:20px;border:0;background:var(--cell);color:var(--ink);display:grid;place-items:center;box-shadow:0 0 0 .5px var(--edge),0 4px 12px rgba(0,0,0,.12)}
+.chswapb .ic{transform:rotate(90deg)}
+/* Keep a Clean Schedule is a blocking decision, not a sheet: the whole page blurs and the choice sits on top. No handle, no close, no drag. */
+#sheet.shblock{left:0!important;right:0!important;top:0!important;bottom:0!important;height:auto!important;max-width:none!important;margin:0!important;border-radius:0!important;background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;transform:none!important;display:flex;flex-direction:column;justify-content:center;overflow:auto!important;touch-action:pan-y!important;padding:calc(env(safe-area-inset-top,0px) + 24px) 20px calc(env(safe-area-inset-bottom,0px) + 24px)!important}
+#sheet.shblock>*{width:100%;max-width:440px;margin-left:auto;margin-right:auto;flex:none}
+/* the blocking choice keeps one way out: a dismiss button top left, which leaves your agenda as it was (nothing is added) */
+#sheet.shblock .shbar{display:grid!important;position:fixed;top:calc(env(safe-area-inset-top,0px) + 10px);left:max(16px,env(safe-area-inset-left,0px));right:auto;width:44px;max-width:none!important;margin:0!important;padding:0!important;background:none!important;grid-template-columns:44px;z-index:5;cursor:default}
+#sheet.shblock .shbar::before,#sheet.shblock .shbar>b,#sheet.shblock .shbar>:not(.gb){display:none}
+#sheet.shblock{padding-top:calc(env(safe-area-inset-top,0px) + 66px)!important}
+#sheet .chnote,#sheet .chhint{display:none!important}
+#sheet.shblock [data-act=chkeep]{margin-top:20px;overflow:hidden;text-overflow:ellipsis}
+#sheet.shblock .chsub{margin:0 4px 40px;font-size:16px}
+#sheet.shblock .chtitle{font-size:28px;font-weight:700;letter-spacing:-.02em;margin:0 4px 32px}
+body.shblock #scrim{background:color-mix(in srgb,var(--gbg) 55%,transparent)!important;-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);pointer-events:auto!important}
+body.shblock .pagefx{transform:none!important;filter:none!important}
+#sheet.shblock:not(.on){opacity:0;pointer-events:none}
+#sheet.shblock{transition:opacity .25s!important}
+/* Keep a Clean Schedule stack: the card behind peeks out above, so both labels (New / In Your Agenda) sit on top of the stack.
+   Swipe the front card sideways to bring the other forward; tap a card to open its session. */
+.chstack{padding-bottom:0!important;padding-top:30px;touch-action:pan-y}
+.chc{transform-origin:50% 0!important}
+.chc.back{transform:translateY(-30px) scale(.93)!important}
+.chc.back>*{opacity:0}
+.chc.back>.chlab{opacity:1!important}
+.chc.dragging{transition:none!important}
+body.chdp #sheet,body.chdp #scrim{opacity:0!important;pointer-events:none!important}
+/* detail page status pill (top bar, centred) */
+.dpbar .dpst{position:absolute;left:50%;bottom:10px;transform:translate(-50%,-6px) scale(.94);opacity:0;pointer-events:none;display:inline-flex;align-items:center;gap:6px;height:36px;max-width:calc(100% - 140px);padding:0 14px 0 12px;border:0;border-radius:18px;font-size:14px;font-weight:600;white-space:nowrap;transition:opacity .2s,transform .28s cubic-bezier(.2,.9,.3,1.2)}
+.dpbar .dpst span{overflow:hidden;text-overflow:ellipsis}
+.dpbar .dpst.on{opacity:1;transform:translate(-50%,0);pointer-events:auto}
+.dpbar .dpst.go{background:color-mix(in srgb,var(--grn) 18%,var(--gbg));color:var(--grnt)}
+.dpbar .dpst.sv{background:color-mix(in srgb,var(--ac) 14%,var(--gbg));color:var(--ac)}
+.dpbar .dpst.wl{background:color-mix(in srgb,var(--pur) 16%,var(--gbg));color:var(--purt)}
+.dpbar .dpst.off{background:color-mix(in srgb,var(--ora) 18%,var(--gbg));color:var(--orat)}
+/* NOW lives at the bottom, centred, floating above the Agentforce bar (drops with the bars when they minimise) */
+#nowfix{left:50%!important;right:auto!important;top:auto!important;bottom:calc(var(--tbb) + 136px);transform:translateX(-50%);z-index:31;transition:bottom .42s cubic-bezier(.2,.9,.25,1),opacity .2s,transform .28s cubic-bezier(.2,.9,.3,1.2)}
+body.tbmin #nowfix{bottom:calc(var(--tbb) + 62px)}
+/* while you drag the quick scroll, NOW steps aside; it comes back when you let go */
+#qs.drag~#nowfix,#qs.drag~#tjump{opacity:0!important;pointer-events:none!important;transform:translateX(-50%) translateY(10px) scale(.92)!important}
+/* NOW only shows when there's a jump to make (now is above or below); while you're looking at now it's gone */
+#nowfix.live{opacity:0!important;pointer-events:none!important;transform:translateX(-50%) translateY(10px) scale(.92)!important}
+#main .dayh .nowj{display:none!important}
+/* the filter entry takes NOW's old place: on the right of the day title row, centred on it */
+#flfab{width:auto!important;height:36px!important;border-radius:18px!important;padding:0 12px 0 10px!important;gap:6px;display:none;align-items:center;font-size:15px;font-weight:600;color:var(--ink);background:var(--cell)!important;box-shadow:0 0 0 .5px var(--edge)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;z-index:14}
+#flfab.on{display:inline-flex!important}
+#flfab.hdr{bottom:auto!important;top:var(--fltop)}
+#flfab .flfn{position:static;box-shadow:none;min-width:20px;height:20px}
+body.dpopen #flfab,body.agopen #flfab,body.spopen #flfab,body.ncopen #flfab{opacity:0;pointer-events:none} /* the Filters chip stays put while the day menu is open */
+/* the floating day chevron only shows on a list with day titles; its fade-in follows the pinning title (--k) */
+#udfix.on{opacity:var(--k,1)}
+#udfix.kof{pointer-events:none}
+/* floating filter button: bottom right, above the Agentforce bar; drops down with the bars when they minimise */
+#flfab{position:fixed;right:var(--bx);bottom:calc(var(--tbb) + 132px);z-index:31;width:50px;height:50px;border-radius:25px;border:0;display:none;place-items:center;color:var(--ink);transition:bottom .42s cubic-bezier(.2,.9,.25,1),opacity .25s}
+#flfab.on{display:grid}
+body.tbmin #flfab{bottom:calc(var(--tbb) + 62px)}
+body.spopen #flfab,body.ncopen #flfab,body.agopen #flfab,body.dpopen #flfab,body.sheetlg #flfab{opacity:0;pointer-events:none}
+#flfab .flfn{position:absolute;top:-3px;right:-3px;min-width:20px;height:20px;border-radius:10px;background:var(--acbtn);color:#fff;font-size:12px;font-weight:700;display:grid;place-items:center;padding:0 5px;box-shadow:0 0 0 2px var(--gbg)}
+#flfab .flfn[hidden]{display:none}
+.nomatch{text-align:center;padding:48px 16px 8px}
+.nomatch .m{margin-top:4px}
+.nomatch .row .btn+.btn{margin-left:8px}
+/* no error indicators on the Planner tab */
+.tab[data-id=plan] .dot{display:none!important}
+body.rnofx #main .sech::before,body.rnofx #main .gh::before,body.rnofx #main .gh::after,body.rnofx #main .typerow::before,body.rnofx #nav::before,body.rnofx #hbar::before{transition:none!important}
+/* rolling counts: both numbers share one cell and are clipped by the badge */
+.rolling{display:inline-grid!important;overflow:hidden;vertical-align:bottom}
+.rolling>span{grid-area:1/1;display:block}
+#fbv{position:fixed;left:0;right:0;bottom:0;z-index:21;display:none;pointer-events:none}
+/* seat offered from the waitlist: needs a decision, so an orange outline and the deadline up front */
+.ev.evoff{box-shadow:inset 0 0 0 2px var(--ora)!important}
+.offtag{display:inline-flex;align-items:center;gap:3px;color:var(--orat);font-weight:700}
+/* Home hero: the illustration's bottom colour continues down behind the notification layer, so the hero never fades into grey;
+   the page content then slides up over it as a sheet */
+.ehero .bart{-webkit-mask-image:none!important;mask-image:none!important}
+.ehero::after{content:"";position:absolute;left:0;right:0;top:calc(100% - 1px);height:1400px;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(6,18,61,.55),rgba(6,18,61,0) 70%),#08326c}
+.ehero{isolation:auto}
+.nlayer .nmore{color:rgba(255,255,255,.72)}
+.nlayer .nmore .lnk{color:#fff}
+/* waitlist entries in Planner: not a plan, so a dashed purple outline instead of a solid card; they don't clash, need no walk, and don't fill free time */
+.ev.evwl{background:color-mix(in srgb,var(--pur) 7%,transparent)!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--pur) 50%,transparent)!important;z-index:1}
+.ev.evwl .scn{color:var(--mu)}
+.wltag{display:inline-flex;align-items:center;gap:3px;color:var(--purt);font-weight:700}
+.dsug .sct{color:var(--ac);display:inline-flex!important;align-items:center;gap:4px}
+.dsug .dsw{font-size:13px}
+/* waitlist state: purple (waiting), never the green "going" look */
+.dpage .acts .btn.s.wlb{background:color-mix(in srgb,var(--pur) 16%,var(--cell));color:var(--purt);box-shadow:none}
+/* session cards: when you're attending, the bookmark becomes the calendar-with-bookmark mark (status, not a control) */
+.bm.bmag{color:var(--grnt);cursor:default}
+/* detail page: every status help line under the actions is the same component (moment.free.mini with the Agentforce note), whichever state it describes */
+.dpage .stack>.moment.mini{margin-top:0}
+.dpage .stack+.moment.free.mini{margin-top:10px}
+/* while the agenda button holds the combined width, its icon and label stay on the left, where they end up */
+.acts .btn.swm{justify-content:flex-start}
+/* detail pages: no title and no scrim in the top bar on scroll; only the floating glass back button stays */
+#dpbt{visibility:hidden!important}
+.dpage .dpbar::before{display:none!important}
+.homerec{margin:40px 0 0}
+/* the chip row's scrim is solid right down to the chips' bottom edge (the fade lies over the day title's solid scrim), with no transition */
+#main .typerow::before{transition:none!important;background:linear-gradient(var(--gbg) calc(100% - 16px),color-mix(in srgb,var(--gbg) 0%,transparent))!important}
+#main .alld .sech.dayh::before{bottom:0!important;background:var(--gbg)!important;-webkit-mask-image:none!important;mask-image:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;transition:none!important}
+/* the chip bar is sticky too and moves every header's sticky top down (body.haschips): time labels go below the pinned day title, wherever that sits */
+body #main .alld .gh{top:var(--dhH,calc(var(--navh) + 48px))!important}
+#main .alld .dayh.ghst::before{bottom:0;background:var(--gbg);-webkit-mask-image:none;mask-image:none}
+#main .alld .sech.dayh+*{padding-top:24px}
+#udfix{position:fixed;z-index:20;width:26px;height:26px;padding:5px;border:0;border-radius:13px;background:var(--fill);color:var(--ink);display:grid;place-items:center;opacity:0;pointer-events:none;transition:opacity .2s}
+#udfix.on{opacity:1;pointer-events:auto}
+#udfix.move{transition:opacity .2s,left .3s cubic-bezier(.2,.9,.25,1)}
+body.dpopen #udfix,body.spopen #udfix,body.ncopen #udfix,body.agopen #udfix,body.sheetlg #udfix,#dm.on~#udfix{opacity:0;pointer-events:none}
+/* no native scroll bars anywhere: the quick scroll grip is the only scroll indicator */
+html,body,*{scrollbar-width:none}
+::-webkit-scrollbar{display:none;width:0;height:0}
+/* the grip hugs the device edge, like iOS's own scroll indicator */
+#qs{right:env(safe-area-inset-right,0px)}
+#qs .qsth{right:3px}
+#qs .qsb{right:33px}
+#qs .qsth{position:absolute;right:6px;top:0;width:22px;height:44px;border-radius:11px;background:var(--glass);-webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);box-shadow:inset 0 1px 1px var(--spec),0 0 0 .5px var(--edge),0 4px 12px rgba(0,0,0,.18);cursor:grab}
+#qs .qsth::before{content:"";position:absolute;left:7px;right:7px;top:16px;height:8px;border-top:2px solid var(--mu);border-bottom:2px solid var(--mu)}
+#qs.drag .qsth{cursor:grabbing;transform-origin:right center}
+#qs .qsb{position:absolute;right:38px;top:0;white-space:nowrap;height:32px;line-height:32px;padding:0 12px;border-radius:16px;background:var(--ink);color:var(--gbg);font-size:14px;font-weight:600;opacity:0;transition:opacity .15s;pointer-events:none}
+#qs.drag .qsb{opacity:1}
+body.spopen #qs,body.ncopen #qs,body.agopen #qs,body.dpopen #qs{display:none}
+#tjump{position:fixed;left:50%;z-index:32;height:40px;border:0;border-radius:20px;padding:0 16px 0 12px;display:flex;align-items:center;gap:6px;font-size:15px;font-weight:600;color:var(--ac);opacity:0;pointer-events:none;transform:translate(-50%,0) scale(.9);transition:opacity .2s,transform .25s cubic-bezier(.2,.9,.3,1.2)}
+#tjump.on{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+/* NOW pill at the secondary (small) button size: 36px, 15px semibold, like .btn.sm */
+body #tjump{height:36px;border-radius:18px;padding:0 15px 0 12px;gap:6px;font-size:15px;font-weight:600;letter-spacing:.01em}
+body #tjump .nd{width:7px;height:7px}
+#tjump .nd{width:7px;height:7px;border-radius:4px;background:var(--ac)}
+#tjump.up{top:calc(env(safe-area-inset-top,0px) + 118px)}
+#tjump{padding:0 16px 0 14px;letter-spacing:.02em}
+#tjump.up .ic{transform:rotate(180deg)}
+#tjump.down{bottom:calc(var(--tbb) + 136px)}
+body.tbmin #tjump.down{bottom:calc(var(--tbb) + 62px)}
+body.spopen #tjump,body.ncopen #tjump,body.agopen #tjump,body.dpopen #tjump{opacity:0;pointer-events:none}
+.lthd .dsel{margin:4px 4px 0 0;height:36px}
+.nacts .dsel{height:36px;min-width:0;padding:0 12px;background:none}
+body.dmr #dm .cmenu{left:auto;right:max(16px,env(safe-area-inset-right,0px));transform-origin:calc(100% - 20px) 0}
+.sech.dayh{font-size:22px}
+.spkrow{display:flex;gap:10px;overflow-x:auto;margin:0 -16px;padding:2px 0 4px;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:20px 16px}
+/* cards snap a little in from the edge, so the last card of the previous day still peeks in on the left under the fade */
+.spkcards>.spkc{scroll-snap-align:start}
+/* margins live on the first and last group, not as container padding, so sticky offsets mean the same in every browser */
+.spkrow>.spkgrp:first-child{margin-left:20px}
+.spkrow>.spkgrp:last-child{margin-right:16px}
+
+.spkrow::-webkit-scrollbar{display:none}
+.spkgrp{flex:none;display:flex;flex-direction:column;gap:8px}
+.spklab{position:sticky;left:20px;align-self:flex-start;display:inline-flex;align-items:center;gap:6px;margin:0;padding:0;font-size:15px;font-weight:600;color:var(--mu);white-space:nowrap}
+.spklab .nd{width:7px;height:7px;border-radius:4px;background:var(--ac)}
+.spkcards{display:flex;gap:10px}
+/* the day label's box is one card wide (text left-aligned in it), so when the next day snaps in, the previous label has been pushed fully out while a slice of its last card still shows */
+.spkrow .spklab{width:170px;flex:none;justify-content:flex-start;overflow:hidden}
+.spkcards>.spkc{flex:none;width:170px}
+/* design system: one section header size everywhere (22px bold); the secondary text on the right is the same grey as other secondary text */
+#main .sech .shr:not(.late){color:var(--mu)}
+.sech.dayh .shw{font-size:17px;margin-left:4px}
+/* each day is its own section, so its sticky title only sticks within that day: the next day's title pushes it up and away */
+.alld .dsec{position:relative}
+#main .alld .sech.dayh{z-index:7}
+#main .alld .sech.dayh.stk::before{opacity:1}
+/* every pinned header keeps its backdrop while the next one pushes it out */
+.shsec{position:relative}
+/* a section header pulls itself up with a negative margin, which drags its section's box over whatever sits above it.
+   The section itself must not catch taps there, only its content does (this kept the Sessions/Demos chips from being tapped). */
+/* that pulled-up box collapses through every wrapper above it (#plist, .alld, .dsec), so none of the wrappers catch taps either:
+   only real content does. This kept the inline filter summary and its Clear button from being tapped. */
+#plist,.alld,.dsec,.shsec{pointer-events:none}
+#plist>:not(.alld):not(.shsec),.alld>:not(.dsec),.dsec>:not(.shsec),.shsec>:not(.sech):not(.shsec){pointer-events:auto}
+#main .sech.stk::before,#main .gh.stk::before{opacity:1}
+#main .alld .gh::before,#main .alld .gh.stk::before,#main .alld .gh.stuck::before{display:none}
+#main .alld .gh{position:static;margin:14px 0 0;padding:0 0 6px}
+.dcap .nd{width:7px;height:7px;border-radius:4px;background:var(--ac);flex:none}
+.dcap.d-past:not([aria-pressed=true]){color:var(--mu)}
+.typescr .dcap[aria-pressed=true]{background:var(--ink);color:var(--gbg)}
+.moment.mini{margin-top:14px;padding:10px 12px;border-radius:20px}
+.agdp{margin-top:24px;border-radius:24px;padding:6px;background:var(--cell2);box-shadow:0 0 0 .5px var(--edge)}
+.agdph{display:flex;align-items:center;gap:10px;padding:8px 10px 6px}
+.agdph .orb{width:26px;height:26px}
+.agdp button{display:flex;align-items:center;gap:10px;width:100%;min-height:46px;border:0;background:none;border-radius:18px;padding:0 12px;text-align:left;font-size:16px;color:var(--ink)}
+.agdp button:active{background:var(--fill)}
+.agdp button .ic{color:var(--ac)}

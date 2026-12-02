@@ -1,0 +1,27 @@
+/* VOICE  everyday product that feels like a shipped iOS 26/27 app
+   IDEA   Liquid Glass: content runs edge to edge, controls float on glass above it
+   PICTURE the attendee's day: Next widget with route sketch; plan list with walk connectors
+   COLOUR iOS grouped greys, cobalt app tint; system orange = travel, red = overlap, green = seat, purple = waiting
+   TYPE   SF Pro via the system stack; iOS type ramp (34 large title, 22 title, 17 body, 15 subhead, 13 footnote)
+   LAYOUT large title collapsing to inline; inset grouped lists; floating capsule tab bar; floating sheets */
+:root{color-scheme:light dark;
+--gbg:light-dark(#f2f2f7,#000000);--cell:light-dark(#ffffff,#1c1c1e);--cell2:light-dark(#f2f2f7,#2c2c2e);
+--fill:light-dark(rgba(120,120,128,.14),rgba(118,118,128,.26));--segsel:light-dark(#ffffff,#636366);
+--ink:light-dark(#000000,#ffffff);--mu:light-dark(rgba(60,60,67,.64),rgba(235,235,245,.64));--sep:light-dark(rgba(60,60,67,.2),rgba(84,84,88,.6));
+--ac:light-dark(#2340f0,#7088ff);--acbtn:light-dark(#2340f0,#3a55f2);--acs:light-dark(rgba(35,64,240,.1),rgba(112,136,255,.18));
+--red:light-dark(#ff3b30,#ff453a);--ora:light-dark(#ff9500,#ff9f0a);--grn:light-dark(#34c759,#30d158);--pur:light-dark(#af52de,#bf5af2);--gry:#8e8e93;
+--redt:light-dark(#d70015,#ff6961);--orat:light-dark(#a84a00,#ffb340);--grnt:light-dark(#1f7a37,#30db5b);--purt:light-dark(#8944ab,#da8fff);
+--glass:light-dark(rgba(255,255,255,.6),rgba(44,44,48,.55));--spec:light-dark(rgba(255,255,255,.95),rgba(255,255,255,.24));--edge:light-dark(rgba(0,0,0,.07),rgba(0,0,0,.55));
+--water:light-dark(#d9e5ff,#13203d)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--gbg);color:var(--ink)}
+body{font:17px/1.35 -apple-system,BlinkMacSystemFont,"SF Pro Text","SF Pro",system-ui,"Helvetica Neue",Roboto,sans-serif;letter-spacing:-.01em;overflow-x:clip;-webkit-tap-highlight-color:transparent;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer;letter-spacing:inherit}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--ac);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+.ic{flex:none}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(18px) saturate(190%);backdrop-filter:blur(18px) saturate(190%);box-shadow:inset 0 1px 1px var(--spec),inset 0 -1px 1px var(--edge),0 0 0 .5px var(--edge),0 8px 24px rgba(0,0,0,.12)}
+.press{transition:transform .18s cubic-bezier(.3,.7,.4,1.3)}
+.press:active{transform:scale(.94)}

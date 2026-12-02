@@ -1,0 +1,341 @@
+/* Program cards: badges on top, actions in one row at the foot (same buttons as the session page) */
+.sc .scf:has(>.scacts){flex-wrap:wrap}
+.sc .scf>.scacts{flex-basis:100%;display:flex;align-items:center;gap:8px;padding:0 16px 14px}
+.sc .scf:has(>.scacts)>.scm{padding-bottom:10px}
+.sc .scm>.chips:first-child{margin:0 0 8px}
+.scacts .btn.sm{height:36px;gap:6px}
+.scacts .icb{width:36px;min-width:36px;height:36px;padding:0;flex:0 0 36px;border-radius:18px}
+.scacts .btn.s.gon{background:color-mix(in srgb,var(--grn) 16%,var(--cell));color:var(--grnt)}
+.scacts .favb[aria-pressed=true]{color:var(--ac)}
+.sctin{font-weight:600;color:var(--ink);font-variant-numeric:tabular-nums;font-size:inherit}
+/* time + location is a clear secondary line: footnote size under the 17pt title */
+.sc .scp:has(.sctin){font-size:13px;line-height:1.3;margin-top:4px;color:var(--mu)}
+.sc .scp:has(.sctin) .sctin{color:inherit;opacity:1;font-weight:inherit}
+/* type badge: one neutral style with a stronger ink, so it reads as the format; keynotes stand out */
+/* TYPE BADGES: colours from the Figma "Badges" board (Events App, Color Grouping). One colour per group, white bold text.
+   Session types navy, Meetings green, Staff amber, Exhibitor pink, Personal grey, Executive Summit a blue gradient.
+   Shape from the same board: 20px high, fully rounded, 8px side padding, 12px bold on an 18px line. */
+:root{--bdg-session:#032d60;--bdg-meeting:#2e844a;--bdg-staff:#a96404;--bdg-exhibitor:#b60554;--bdg-personal:#444444;--bdg-exec:linear-gradient(103.5deg,#2654ff 0%,#032d60 100%)}
+.chip.tchip-ty{height:20px;min-width:40px;padding:0 8px;border-radius:12px;justify-content:center;font-size:12px;font-weight:700;line-height:18px;letter-spacing:0;color:#fff;background:var(--bdg-session)}
+.chip.tchip-ty.bdg-meeting{background:var(--bdg-meeting)}
+.chip.tchip-ty.bdg-staff{background:var(--bdg-staff)}
+.chip.tchip-ty.bdg-exhibitor{background:var(--bdg-exhibitor)}
+.chip.tchip-ty.bdg-personal{background:var(--bdg-personal)}
+.chip.tchip-ty.bdg-exec{background:var(--bdg-exec)}
+/* dark mode: Figma navy almost disappears on a dark card, so it gets a hairline */
+@media (prefers-color-scheme:dark){.chip.tchip-ty.bdg-session{box-shadow:inset 0 0 0 1px rgba(255,255,255,.22)}}
+.scacts .favb{margin-left:auto}
+/* Program sessions: full-width list rows, not cards. Edge to edge, no rounded corners, hairlines between rows */
+#main .grp.pfull{margin-left:-16px;margin-right:-16px;border-radius:0;box-shadow:none}
+#main .grp.pfull .sc{border-radius:0}
+#main .grp.pfull .scm,#main .grp.pfull .scf>.scacts{padding-left:16px;padding-right:16px} /* always the 16pt page margin */
+#main .grp.pfull .sc-list+.sc-list .scf::before{left:16px}
+.scacts .fitw{flex:none;width:36px;height:36px;border:0;border-radius:18px;display:grid;place-items:center;background:color-mix(in srgb,var(--red) 12%,transparent);color:var(--redt)}
+.scacts .fitw.walk{background:color-mix(in srgb,var(--ora) 16%,transparent);color:var(--orat)}
+#fittip{position:fixed;z-index:90;display:flex;align-items:flex-start;gap:12px;padding:14px 12px 10px 16px;border-radius:22px;color:var(--ink);animation:pop .22s cubic-bezier(.2,.9,.3,1.2)}
+/* same material and shape as the day menu (.cmenu.glass): glass, 22px corners, no arrow, no close button; it pops from the icon */
+#fittip.glass{border-radius:22px}
+#fittip::after,#fittip.up::after{display:none!important}
+#fittip .tpx{display:none}
+#fittip{padding:14px 16px 8px;transform-origin:var(--ax) var(--ay,100%)}
+#fittip .tpm{color:var(--mu)}
+#fittip .tpi{flex:none;color:var(--redt);margin-top:1px}
+#fittip.walk .tpi{color:var(--orat)}
+#fittip .tpb{flex:1;min-width:0}
+#fittip .tpt{font-size:15px;font-weight:600;line-height:1.3;margin:0}
+#fittip .tpm{font-size:15px;line-height:1.33;color:var(--mu);margin:2px 0 0}
+#fittip .tpa{display:block;border:0;background:none;padding:8px 0 4px;color:var(--ac);font-size:15px;font-weight:400}
+#fittip .tpx{flex:none;width:24px;height:24px;border:0;border-radius:12px;background:var(--fill);color:var(--mu);display:grid;place-items:center;margin:-2px 0 0}
+#fittip::after{content:"";position:absolute;left:var(--ax);margin-left:-9px;width:18px;height:9px;top:-9px;background:inherit;clip-path:polygon(50% 0,100% 100%,0 100%)}
+#fittip.up::after{top:auto;bottom:-9px;clip-path:polygon(0 0,100% 0,50% 100%)}
+.ppulse{position:fixed;z-index:35;display:grid;place-items:center;color:light-dark(#032d60,#7088ff);pointer-events:none}
+.ppulse svg{width:100%;height:100%}
+body.plpulse .tab[data-id="plan"]>svg{visibility:hidden}
+.sc .scf>.scacts{cursor:pointer}
+.scacts .dwalk{font-size:13px;color:var(--mu);font-weight:500}
+/* every chip next to a type badge matches it: 20px high, 12px text, same radius, vertically centred on one line */
+.chips:has(>.tchip-ty){align-items:center;gap:6px}
+.chips:has(>.tchip-ty)>.chip:not(.tchip-ty){height:20px;padding:0 8px;border-radius:12px;font-size:12px;line-height:18px;font-weight:600;gap:3px}
+.chips:has(>.tchip-ty)>.chip:not(.tchip-ty) svg{width:12px;height:12px}
+/* one corner radius for everything in the planner list: cards, open slots, favorite/idea cards and walk banners */
+.sch{--pr:18px}
+.sch .schsx,.sch .schr .schc,.sch .schrc,.sch .wkb{border-radius:var(--pr)!important}
+/* an open slot is exactly as tall as the day chips above (36px) */
+.sch .schslot{min-height:0}
+.sch .schslot .schsx{height:36px;min-height:36px;margin-top:2px;margin-bottom:2px}
+/* close sits on the left of the Agentforce header (leading, like a sheet's dismiss) */
+.aghd>.gb[data-act=agclose]{order:-1}
+/* no Agentforce bar any more: NOW sits right above the tab bar */
+#nowfix,#tjump.down{bottom:calc(var(--tbb) + 76px)!important}
+body.tbmin #nowfix,body.tbmin #tjump.down{bottom:calc(var(--tbb) + 76px)!important}
+/* search is always the rightmost control; on My Event the profile sits to its left */
+body.ontoday #tsearch,body.ontoday.hbar #tsearch{right:calc(var(--sx,0px) + 16px)!important}
+body.ontoday #hprof{right:calc(var(--sx,0px) + 16px + 44px + 10px)!important;top:calc(env(safe-area-inset-top,0px) + 12px + (44px - var(--hpBig))/2)}
+body.ontoday.hbar #hprof{top:calc(env(safe-area-inset-top,0px) + 12px + (44px - var(--hpSmall))/2)}
+body.ontoday #tsearch{top:calc(env(safe-area-inset-top,0px) + 12px)!important}
+/* profile: always a standard 44pt iOS button, the same size as Search next to it (also in the collapsed bar).
+   It belongs to My Event: switching to another tab blurs it out, coming back blurs it in. */
+#hprof,body.hbar #hprof{display:grid!important;width:44px!important;height:44px!important;font-size:16px}
+body.ontoday #hprof,body.ontoday.hbar #hprof{top:calc(env(safe-area-inset-top,0px) + 12px)!important}
+#hprof{transition:opacity .28s ease,filter .28s ease,transform .32s cubic-bezier(.2,.9,.25,1),background .3s,box-shadow .3s!important}
+body:not(.ontoday) #hprof{opacity:0;filter:blur(8px);transform:scale(.85);pointer-events:none}
+/* one rhythm in the planner list: 8px between any two items (cards, free blocks, walks); 4px between the slots inside a free block */
+.sch{gap:8px!important}
+.sch .schr{min-height:0!important}
+.sch .schr .schc{margin-top:0!important;margin-bottom:0!important}
+.sch .schfree{display:flex;flex-direction:column;gap:4px}
+.sch .schfree .schslot .schsx{margin-top:0!important;margin-bottom:0!important}
+.sch .schfree>.schslot:last-child .schsx{margin-bottom:0!important}
+.sch>.schrec{padding-top:0!important;padding-bottom:0!important}
+.sch .schwalk .schwx{padding-top:0!important}
+/* no end-of-day / start-of-day markers anywhere: the next day title or the end of the list is enough */
+.daynav{display:none!important}
+/* the profile keeps its place left of Search on every page, so after a tab switch it blurs out where it stood (on top of the new page) */
+#hprof,body.hbar #hprof{right:calc(var(--sx,0px) + 16px + 44px + 10px)!important;top:calc(env(safe-area-inset-top,0px) + 12px)!important;z-index:27}
+#hprof{transition:opacity .42s ease .05s,filter .42s ease .05s,transform .46s cubic-bezier(.2,.9,.25,1) .05s,background .3s,box-shadow .3s!important}
+body.ontoday #hprof{transition:opacity .3s ease,filter .3s ease,transform .34s cubic-bezier(.2,.9,.25,1),background .3s,box-shadow .3s!important}
+/* off My Event there's no hero behind it: keep the solid avatar look so it stays visible while it blurs out */
+body:not(.ontoday) #hprof{background:linear-gradient(150deg,#3552ff,#5b3fd9)!important;box-shadow:none!important}
+/* Program list: pinned day titles and time labels sit on one hard-edged frosted material (translucent page grey + blur), with no soft fade over the cards below */
+#main .alld .sech.dayh::before,#main .alld .gh::before{background:color-mix(in srgb,var(--gbg) 78%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.6)!important;backdrop-filter:blur(18px) saturate(1.6)!important;-webkit-mask-image:none!important;mask-image:none!important}
+#main .alld .gh::after,#main .alld .gh.ghs::after{display:none!important}
+/* one material: the day title's frosted scrim runs on behind the pinned time label (a separate blur on the short label bar didn't take in Chromium), so the label bar is blurred exactly like the day title */
+#main .alld .sech.dayh::before{bottom:-33px!important}
+#main .alld .gh::before{background:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+#main .alld .gh{z-index:8!important}
+/* every Program list (Demos, Speakers, Sponsors…) uses the same hard frosted section header as Sessions: no soft fade over the items below */
+#plist .sech::before,#plist .gh::before{background:color-mix(in srgb,var(--gbg) 78%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.6)!important;backdrop-filter:blur(18px) saturate(1.6)!important;-webkit-mask-image:none!important;mask-image:none!important;bottom:0!important}
+/* the active-filter count sits inside the Filters chip, after the label, not as a badge on its corner */
+#flfab .flfn{position:static!important;top:auto!important;right:auto!important;box-shadow:none!important;margin-left:2px;min-width:20px;height:20px;border-radius:10px;padding:0 6px}
+#flfab:has(.flfn:not([hidden])){padding-right:8px!important}
+/* demo visits: free stretches are white tappable cards (like the other cards), the planned visit is one card with its actions */
+.dvl{display:grid;gap:8px}
+.dvc{display:flex;align-items:center;gap:12px;width:100%;border:0;text-align:left;font:inherit;color:var(--ink);background:var(--cell);border-radius:22px;padding:14px 14px 14px 16px;box-shadow:0 0 0 .5px var(--edge),0 1px 3px rgba(0,0,0,.05);cursor:pointer}
+.dvc:active{background:var(--fill)}
+.dvc .tile{align-self:center;margin:0}
+.dvc .t{display:block;font-size:16px;font-weight:600;line-height:1.3}
+.dvc .m{display:block;font-size:13px;color:var(--mu);margin-top:2px}
+.dvc .dvb{flex:none;pointer-events:none;height:32px;padding:0 13px;font-size:14px}
+.dvc.dvon{display:block;cursor:default}.dvc.dvon:active{background:var(--cell)}
+.dvon .dvtop{display:flex;align-items:center;gap:12px}
+.dvacts{display:flex;gap:8px;margin-top:12px}.dvacts .btn{flex:1;gap:6px}
+.dvlab{margin:18px 4px 8px;font-size:13px;font-weight:600;color:var(--mu)}
+.dvchs{display:flex;flex-wrap:wrap;gap:8px}
+.dvch{height:36px;padding:0 14px;border-radius:18px;border:0;background:var(--fill);color:var(--ink);font:inherit;font-size:14px;font-weight:600;cursor:pointer}
+.dvch[aria-pressed=true]{background:var(--ac);color:#fff}
+.dvsum{display:flex;gap:12px;align-items:flex-start;margin:20px 0 14px;padding:14px 16px;border-radius:18px;background:var(--cell);box-shadow:0 0 0 .5px var(--edge)}
+.dvsum b{display:block;font-size:15px}.dvsum .m{display:block;font-size:13px;color:var(--mu);margin-top:2px}.dvsum svg{color:var(--ac);margin-top:1px}
+/* speaker and sponsor lists are full-width rows like sessions and demos: the 16pt page margin, separators start under the text */
+#main .grp.pfull>.rw{padding-left:16px;padding-right:16px}
+/* Search: the field sits at the top again with the close button on its left (like the other pages' top bars); it stays there with the keyboard open */
+#spf{top:calc(env(safe-area-inset-top,0px) + 10px)!important;bottom:auto!important;justify-content:flex-start;padding:0 max(16px,env(safe-area-inset-right,0px)) 0 max(16px,env(safe-area-inset-left,0px));gap:10px;transition:none}
+#spf .gb{order:-1;width:44px;height:44px;border-radius:22px;flex:none}
+#spf label{height:44px;border-radius:22px;padding:0 14px;max-width:none}
+body.spopen #sp{padding-top:calc(env(safe-area-inset-top,0px) + 72px)!important}
+#spf::before{content:"";position:absolute;left:0;right:0;top:calc(-10px - env(safe-area-inset-top,0px));bottom:-14px;z-index:-1;pointer-events:none;background:linear-gradient(var(--gbg) calc(100% - 22px),color-mix(in srgb,var(--gbg) 0%,transparent));-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);-webkit-mask-image:linear-gradient(#000 calc(100% - 18px),transparent);mask-image:linear-gradient(#000 calc(100% - 18px),transparent)}
+body.spclosing #spf{display:flex!important}
+body.spclosing #spf::before{opacity:0;transition:opacity .2s}
+.fltags{display:flex;flex-wrap:wrap;gap:8px}
+.fltag{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 14px;border:0;border-radius:18px;background:var(--cell);color:var(--ink);font:inherit;font-size:15px;font-weight:500;cursor:pointer;box-shadow:0 0 0 .5px var(--edge);transition:background .15s,color .15s}
+.fltag[aria-checked=true]{background:var(--ac);color:#fff;box-shadow:none;padding-left:11px}
+#dm .cmenu button.dmoff{pointer-events:none;color:var(--mu)}
+#dm .cmenu button.dmoff>span:first-child{color:var(--mu)}
+#dm .cmenu button.dmoff .sub2,#dm .cmenu button.dmoff .dml{color:var(--mu);opacity:.8}
+/* the day label is centred on its cap height, not its line box, so the text lines up optically with the chevron and the Filters chip */
+#main .dayh .daybtn>span{text-box:trim-both cap alphabetic}
+.trw{padding:2px 0 0}
+.trgh{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.trval{font-size:15px;font-weight:600;color:var(--ac);font-variant-numeric:tabular-nums;white-space:nowrap}
+/* a horizontal mini agenda: one cell per half hour, the chosen range filled; the grabbers sit on the range's two ends */
+.trs{position:relative;height:44px;touch-action:none;cursor:pointer}
+.trcs{position:absolute;left:0;right:0;top:0;bottom:0;pointer-events:none}
+/* a ruler of thin lines: one per half hour, a long one at each labelled hour that runs down to its label.
+   Lines inside the chosen range are thicker and dark blue */
+.trc{position:absolute;top:12px;width:1px;height:16px;margin-left:-.5px;background:color-mix(in srgb,var(--mu) 45%,transparent)}
+.trc.trm{height:34px;top:12px}
+.trc.on{width:3px;margin-left:-1.5px;border-radius:1.5px;background:#032d60}
+.trk{position:absolute;top:50%;width:8px;height:34px;margin:-17px 0 0 -4px;border:0;padding:0;border-radius:4px;background:#fff;box-shadow:0 0 0 .5px rgba(0,0,0,.12),0 2px 8px rgba(0,0,0,.3),0 1px 2px rgba(0,0,0,.18);cursor:grab;transition:transform .15s;z-index:1}
+.trk[data-i="0"]{left:max(4px,var(--l))}.trk[data-i="1"]{left:min(calc(100% - 4px),var(--r))}
+.trk{top:20px!important}
+.trk::before{content:"";position:absolute;inset:-6px -4px}
+.trs,.trx{margin-left:4px!important;margin-right:4px!important}
+.trk.edl::after{left:-4px;transform:none!important}.trk.edr::after{left:auto;right:-4px;transform:none!important}
+.trw.drag .trk,.trw.drag .trc{transition:none!important} /* while dragging, the range's ends follow the finger instantly: no colour fade lagging behind */.trk.act{transform:scaleY(1.08)}
+/* hour labels at 9 AM, 12 PM, 3 PM, 6 PM, 9 PM only; the outer ones align to the edge so they never pass the page margin */
+.trx{position:relative;height:18px;margin-top:2px;font-size:12px;color:var(--mu);font-variant-numeric:tabular-nums}
+.trx span{position:absolute;top:0;transform:translateX(-50%);white-space:nowrap}
+.trx span.trla{transform:none}.trx span.trra{transform:translateX(-100%)}
+/* while dragging, a small tooltip above the active grabber shows the time it will snap to */
+.trk:not(.act)::after{visibility:hidden}
+.trk::after{content:attr(data-t);position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%) translateY(4px) scale(.9);opacity:0;padding:5px 9px;border-radius:10px;background:var(--ink);color:var(--gbg);font-size:13px;font-weight:600;white-space:nowrap;pointer-events:none;transition:opacity .15s,transform .15s}
+.trk.act::after{opacity:1;transform:translateX(-50%)}
+/* detail page status: a full-width bar across the top (not a pill). It slides down from the top edge once the actions scroll away,
+   runs edge to edge behind the back button, and carries the state's colour; the text stays centred, clear of the buttons */
+.dpbar .dpst{left:0!important;right:0!important;top:0!important;bottom:0!important;max-width:none!important;height:auto!important;border-radius:0!important;justify-content:center;padding:env(safe-area-inset-top,0px) 72px 0!important;font-size:15px!important;
+  transform:translateY(-100%)!important;opacity:1!important;transition:transform .32s cubic-bezier(.2,.9,.25,1)!important;box-shadow:none!important}
+.dpbar .dpst.on{transform:none!important;box-shadow:0 .5px 0 color-mix(in srgb,currentColor 25%,transparent)!important}
+.dpbar .dpst.go{background:color-mix(in srgb,var(--grn) 22%,var(--gbg))!important}
+.dpbar .dpst.sv{background:color-mix(in srgb,var(--ac) 16%,var(--gbg))!important}
+.dpbar .dpst.wl{background:color-mix(in srgb,var(--pur) 18%,var(--gbg))!important}
+.dpbar .dpst.off{background:color-mix(in srgb,var(--ora) 22%,var(--gbg))!important}
+.dpbar>.gb{position:relative;z-index:2}
+.flpills{display:grid;gap:8px}
+.flpill{display:flex;align-items:center;gap:12px;width:100%;min-height:52px;padding:8px 18px 8px 10px;border:0;border-radius:26px;background:var(--cell);color:var(--ink);font:inherit;text-align:left;cursor:pointer;box-shadow:0 0 0 .5px var(--edge);transition:background .15s,color .15s}
+.flpill .t{display:block;font-size:16px;font-weight:500}
+.flpill .m{display:block;font-size:13px;color:var(--mu)}
+.flpill .ckc{flex:none;width:28px;height:28px;border-radius:14px;display:grid;place-items:center;box-shadow:inset 0 0 0 1.5px var(--sep)}
+.flpill[aria-checked=true]{background:var(--ac);color:#fff;box-shadow:none}
+.flpill[aria-checked=true] .m,.flpill[aria-checked=true] .flc{color:rgba(255,255,255,.8)}
+.flpill[aria-checked=true] .ckc{background:#fff;color:var(--ac);box-shadow:none}
+.flpill:disabled{opacity:.45}
+.flpill .flc{align-self:center;margin:0;line-height:1.2;font-size:15px}
+.fldur{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.fldc{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;min-height:56px;padding:6px 8px;border:0;border-radius:28px;background:var(--cell);color:var(--ink);font:inherit;cursor:pointer;box-shadow:0 0 0 .5px var(--edge);transition:background .15s,color .15s}
+.fldc b{font-size:15px;font-weight:600}
+.fldc span{font-size:12px;color:var(--mu);white-space:nowrap}
+.fldc[aria-checked=true]{background:var(--ac);color:#fff;box-shadow:none}
+.fldc[aria-checked=true] span{color:rgba(255,255,255,.85)}
+/* a closed sheet never takes touches, whatever layout it had (full-screen filters included) */
+#sheet:not(.on){pointer-events:none!important}
+/* Filters result bar: the full width behind the button is the same hard frosted material as the section headers */
+#sheet#sheet .flfoot.flf.flf{background:color-mix(in srgb,var(--gbg) 72%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.6)!important;backdrop-filter:blur(18px) saturate(1.6)!important;margin-left:-16px!important;margin-right:-16px!important;padding-left:16px!important;padding-right:16px!important}
+/* Your Day switches: each its own rounded item with a small gap, like the venue pills and other list items: no shared card, no hairline between */
+.flsws{display:grid;gap:8px}
+.flsws>.rw{min-height:56px;padding:8px 10px 8px 18px;border-radius:28px;background:var(--cell);box-shadow:0 0 0 .5px var(--edge)}
+.flsws>.rw::before,.flsws>.rw+.rw::before{display:none!important}
+/* the step that starts each labelled hour is as tall as the grabbers and reaches down to its label, so every label points at its step */
+/* wider grabbers (16pt): the range line under each one shows through as a dark stripe exactly in its centre,
+   and the neighbouring half-hour lines stay visible on both sides. Hour lines run exactly as long as the grabbers, no further. */
+.trs .trk{width:16px!important;margin-left:-8px!important;height:40px!important;margin-top:-20px!important;top:20px!important;border-radius:8px!important;
+  background:var(--ac) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='3' height='14'%3E%3Crect width='3' height='14' rx='1.5' fill='%23fff' fill-opacity='.8'/%3E%3C/svg%3E") center/3px 14px no-repeat!important;z-index:2!important;box-shadow:0 2px 8px rgba(0,0,0,.22)!important} /* grip as thick as the range lines (3pt); no white outline */ /* solid white, drawn over the lines, with a small hairline grip in its centre */
+.trs .trk[data-i="0"]{left:var(--l)!important}.trs .trk[data-i="1"]{left:var(--r)!important}
+.trw .trs,.trw .trx{margin-left:8px!important;margin-right:8px!important} /* the end lines sit 8pt in, so a grabber on them is centred and never clipped */
+.trs .trk::before{inset:-6px -2px!important}
+.trc.trm{top:12px!important;height:28px!important} /* hour lines start level with the others and only run longer downwards, ending where the grabbers end */ /* hour lines a little shorter than the grabbers, so the grabbers read as the bigger element */
+.trx{margin-top:-2px!important}
+/* Filters result bar: a blur that fades in from transparent (no hard edge, no hairline) and more room around the button,
+   so it stands out clearly; the material is a layer behind the button so the button itself is never faded */
+#sheet#sheet .flfoot.flf.flf{background:none!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important;isolation:isolate;
+  padding-top:40px!important;padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))!important;margin-top:8px!important}
+#sheet .flfoot.flf::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none; /* the same material as the blur behind the main tab bar (#botfade) */
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  background:linear-gradient(to bottom,color-mix(in srgb,var(--gbg) 0%,transparent),color-mix(in srgb,var(--gbg) 55%,transparent) 55%,color-mix(in srgb,var(--gbg) 80%,transparent));
+  -webkit-mask-image:linear-gradient(to bottom,transparent,#000 45%);mask-image:linear-gradient(to bottom,transparent,#000 45%)}
+#sheet .flf .flgo{height:54px!important;font-size:17px;box-shadow:0 6px 18px color-mix(in srgb,var(--ac) 35%,transparent)}
+/* the whole time scrubber sits in one white shape, like the other filter controls */
+#sheet .trw{background:var(--cell);border-radius:22px;padding:10px 12px 8px!important;box-shadow:0 0 0 .5px var(--edge)}
+/* System rule (bottom fades): every bottom fade uses the same blur material (blur 12, the #botfade tint and mask),
+   and its height is measured from the top of the highest control it sits behind: always --fadeGap above it, whatever that control is */
+:root{--fadeGap:40px}
+body:not(.tbmin) #botfade{height:calc(var(--tbb) + 64px + var(--fadeGap))!important}                 /* tab bar (64pt) */
+body:has(#tjump.on) #botfade,body.xnow.bigtitle:has(#nowfix:not(.live)) #botfade{height:calc(var(--tbb) + 106px + var(--fadeGap))!important} /* NOW pill above the tab bar */
+#sheet#sheet .flfoot.flf.flf{padding-top:var(--fadeGap)!important}                                       /* filter result button */
+/* the status bar reads as the main button morphed into a banner: same icon size (22), same type (15 bold), same gap */
+.dpbar .dpst{font-size:15px!important;font-weight:700!important;gap:8px!important}
+.dpbar .dpst svg{width:22px!important;height:22px!important;flex:none}
+.flhid{flex:none;display:inline-flex;align-items:center;gap:6px;height:32px;padding:0 12px 0 10px;border:0;border-radius:16px;background:var(--fill);color:var(--ac);font:inherit;font-size:14px;font-weight:600;white-space:nowrap;cursor:pointer}
+.flhid svg{color:currentColor}
+#sheet.flpage .flsh .flst{display:inline-block;transform-origin:0 50%}
+.trwrap{overflow:hidden}
+.trwrap.open{padding-top:0} /* same header-to-content gap as every other section */
+/* time scrubber feedback: no tooltip over the handle (it ended up under the toggle); while you hold or drag, the from–to time in the
+   header gets the active-bookmark highlight and the changing time rolls */
+.trk::after{display:none!important}
+.trval{display:inline-flex;align-items:center;gap:5px;padding:2px 8px;margin:-2px -8px -2px 0;border-radius:8px;transition:background .15s,color .15s}
+.trval{padding:0!important;margin:0!important;gap:2px!important}
+.trvr{padding:2px 7px;border-radius:8px;transition:background .15s,color .15s}
+.trvr.hot{background:var(--tg-on-bg);color:var(--tg-on-ink)}
+.trvr{display:inline-grid;overflow:hidden;vertical-align:bottom}
+.trvr>i{grid-area:1/1;font-style:normal;white-space:nowrap;justify-self:center}
+.trvr>i.old{pointer-events:none}
+/* pressed state covers the whole card: pressing the content or the empty part of the action row tints the full item,
+   including the row the buttons live in (pressing a button itself keeps only that button's own state) */
+.sc-list .scf.prs{background:var(--fill)}
+.sc-list .scf.prs .scm{background:transparent!important}
+/* an opened section gets more room below its content before the next header (owner 30 Nov) */
+#sheet.flpage .flsb{transition:grid-template-rows .32s cubic-bezier(.2,.9,.25,1),opacity .24s ease,padding .32s cubic-bezier(.2,.9,.25,1)!important}
+#sheet.flpage .flsb:not(.closed){padding-bottom:20px}
+/* SPACING SYSTEM (owner 30 Nov): one scale, so we can talk in spacers.
+   Scale:    --sp-2  2   --sp-4  4   --sp-8  8   --sp-12 12   --sp-16 16   --sp-24 24   --sp-32 32   --sp-40 40   --sp-48 48
+   Semantic: --space-hair    2   hairline nudges, optical tweaks
+             --space-tight   4   inside a control (badge to text)
+             --space-inline  8   icon to label, chip to chip
+             --space-stack   12  label to its content, rows inside a group
+             --space-page    16  page margin, card padding
+             --space-section 24  between sections
+             --space-group   32  between bigger blocks
+             --space-fade    40  bottom fades: from the top of the highest control */
+:root{--sp-2:2px;--sp-4:4px;--sp-8:8px;--sp-12:12px;--sp-16:16px;--sp-24:24px;--sp-32:32px;--sp-40:40px;--sp-48:48px;
+  --space-hair:var(--sp-2);--space-tight:var(--sp-4);--space-inline:var(--sp-8);--space-stack:var(--sp-12);--space-page:var(--sp-16);
+  --space-section:var(--sp-24);--space-group:var(--sp-32);--space-fade:var(--sp-40);--fadeGap:var(--space-fade)}
+/* filter sections on the scale: sections sit --space-section apart, the hairline exactly in the middle (--space-stack above the
+   label and --space-stack below the previous one), label to content --space-stack, an open section adds --space-stack below its content */
+#sheet#sheet.flpage .flsh{margin:var(--space-section) 0 var(--space-stack)!important}
+#sheet#sheet.flpage .shbar+.flsh{margin-top:var(--space-inline)!important}
+#sheet#sheet.flpage .flsh:not(.fix)+.flsb.closed{margin-bottom:calc(-1 * var(--space-stack))!important}
+#sheet#sheet.flpage .flsb+button.flsh::before{top:calc(-1 * var(--space-stack))!important}
+#sheet#sheet.flpage .flsb:not(.closed){padding-bottom:var(--space-stack)!important}
+/* section open/close without clipping: nothing clips the chips at all. The section's height still animates (that pushes the rest
+   of the page), but the content is never cut by a box: it simply fades in (and slides down a little) inside the space as it opens,
+   and fades out first when it closes. The spacing belongs to the section itself, so it grows with it. */
+#sheet#sheet.flpage .flsb .flsbi,#sheet#sheet.flpage .flsb.anim .flsbi,#sheet#sheet.flpage .flsb.closed .flsbi{overflow:visible!important;-webkit-mask-image:none!important;mask-image:none!important;min-height:0}
+#sheet#sheet.flpage .flsb .flsbi>*{transition:opacity .22s ease .1s,transform .32s cubic-bezier(.2,.9,.25,1)}
+#sheet#sheet.flpage .flsb.closed .flsbi>*{opacity:0;transform:translateY(-8px);transition:opacity .12s ease,transform .2s ease}
+/* FILTER PAGE TOP BAR (owner 30 Nov): the same fade blur as the result bar at the bottom (#botfade material), mirrored: solid-ish
+   behind the title, fading out a fadeGap below it, so the list blurs away under the bar instead of being cut off */
+#sheet#sheet.flpage .shbar{background:transparent!important}
+#sheet#sheet.flpage .shbar::after{content:"";position:absolute;left:0;right:0;top:0;bottom:calc(-1 * var(--fadeGap));z-index:-1;pointer-events:none;opacity:0;transition:opacity .2s ease;
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  background:linear-gradient(to top,color-mix(in srgb,var(--gbg) 0%,transparent),color-mix(in srgb,var(--gbg) 55%,transparent) 55%,color-mix(in srgb,var(--gbg) 80%,transparent));
+  -webkit-mask-image:linear-gradient(to top,transparent,#000 45%);mask-image:linear-gradient(to top,transparent,#000 45%)}
+#sheet#sheet.flpage.scd .shbar::after{opacity:1} /* only once something has scrolled under it: at rest nothing sits behind the bar */
+/* attending note in session details (owner 30 Nov): the same tint as the You're Attending button above it, not the green moment tint */
+#dpb .moment.free.dphelp{background:var(--tg-on-bg)!important}
+/* PINNED TIME LABEL NEVER COLLIDES (owner 30 Nov): a pinned time label gets its own page-grey bar on top of the day title's frosted scrim,
+   so a card sliding under it (e.g. a short filtered list that can't scroll further) is hidden behind the label, not drawn through it */
+#main#main .alld .gh.ghs::before{display:block!important;content:""!important;position:absolute!important;left:0!important;right:0!important;top:-1px!important;bottom:0!important;opacity:1!important;z-index:-1!important;
+  background:color-mix(in srgb,var(--gbg) 78%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.6)!important;backdrop-filter:blur(18px) saturate(1.6)!important;-webkit-mask-image:none!important;mask-image:none!important;transition:none!important} /* same frosted material as the day title */
+#main .alld .sech.dayh>.daybtn>span,#main .alld .sech.dayh>.nowj{opacity:var(--inO,1);filter:blur(var(--inB,0px))} /* see TITLE SWAPS IN PLACE */
+/* ONE MATERIAL, ONE LAYER (owner 30 Nov): while a time label is pinned it carries its own frosted bar (see PINNED TIME LABEL), so the
+   day title's scrim stops at the title instead of running on behind the label. Stacked, the two layers made the label bar near-solid,
+   unlike the day title; now both show the same blur */
+#main#main .alld .sech.dayh.ghst::before{bottom:0!important}
+/* HEADER BLUR AS ONE FIXED LAYER (owner 30 Nov): Chromium skips the backdrop blur of a sticky header's own background layer, so cards under
+   a pinned day title or time label showed through sharp (only tinted). One fixed layer (#hdrblur) sits just under the pinned headers and
+   blurs whatever scrolls beneath them; the headers keep their own tint on top. It covers exactly the band of tinted headers pinned at the top */
+#hdrblur{position:fixed;left:0;right:0;top:0;height:0;z-index:5;pointer-events:none;-webkit-backdrop-filter:blur(18px) saturate(1.6);backdrop-filter:blur(18px) saturate(1.6);display:none}
+#hdrblur.on{display:block}
+body.spopen #hdrblur,body.agopen #hdrblur,body.dpopen #hdrblur,body.ncopen #hdrblur,body.covered #hdrblur,body.sheetlg #hdrblur{display:none}
+#dayghost{position:fixed;z-index:10;pointer-events:none;white-space:nowrap;display:none}#dayghost.on{display:block}
+body.flpin #dayghost,body.spopen #dayghost,body.agopen #dayghost,body.dpopen #dayghost,body.ncopen #dayghost,body.covered #dayghost,body.sheetlg #dayghost{visibility:hidden}
+/* with the banner pinned, the old title's fade is driven by the in-place swap only, not by being pushed */
+body.flbaron #main .alld .sech.dayh>.daybtn{filter:none!important;opacity:1!important;transform:translateY(var(--hold,0px))}
+/* NO SCROLL PLAY UNDER A DAY TITLE (owner 1 Dec): the first time label of a day sits right where it will pin (against the day title),
+   so it doesn't first travel 18px before it locks on. Same for every day down the list */
+#main#main .alld .sech.dayh+.ghsec>.gh:first-child,#main#main .alld .sech.dayh+.ghsec>.ghw:first-child>.gh{margin-top:0!important}
+.schnow{position:relative;height:0;border-top:2px solid var(--red);margin:-1px 0 0 78px;z-index:2}
+.schnow span{position:absolute;left:-74px;top:-11px;height:20px;line-height:20px;padding:0 7px;border-radius:10px;background:var(--red);color:#fff;font-size:11px;font-weight:700;letter-spacing:.03em}
+
+
+/* For now everything is phone-sized: on a wide screen the app is a 430px phone column in the middle of a neutral backdrop.
+   Full-width fixed layers are pinned to that column through --sx (the side gutter). */
+@media (min-width:560px){
+ :root{--sx:calc((100vw - 430px)/2);--bx:16px!important}
+ #flfab{right:calc(var(--sx) + 16px)!important}
+ #demob{max-width:none}
+ html{background:#d8d8dd}
+ body{max-width:430px;margin:0 auto!important;min-height:100vh;background:var(--gbg);box-shadow:0 0 0 .5px rgba(0,0,0,.08),0 20px 60px rgba(0,0,0,.12)}
+ #nav,#hbar,#dm,#agacc,#ag,#fab,#botfade,.tabs,#sp,#spf,#nc,#scrim,#dpbg,#dp,#alert,#ctx{left:var(--sx)!important;right:var(--sx)!important;width:auto!important}
+ #sheet,#push{left:calc(var(--sx) + 8px)!important;right:calc(var(--sx) + 8px)!important;max-width:none!important}
+ #toast{left:calc(var(--sx) + 16px)!important;right:calc(var(--sx) + 16px)!important}
+ #hprof{right:calc(var(--sx) + 16px)!important}
+ #qs{right:var(--sx)!important}
+ main{max-width:none}
+}
+
+/* IA test: day chips inside My Plan on My Event; they scroll with the plan (the sheet has its own sticky header) */
+#homebody .typerow{position:relative!important;top:auto!important;margin:4px -16px 0}
+#homebody .typerow::before{display:none!important}
+
+/* the screen under a full-screen layer is out of the hierarchy (see "Native-style view hierarchy") */
+body.covered #main,body.covered #hbar,body.covered #nav,body.covered .tabs,body.covered #agacc,body.covered #botfade,body.covered #qs,body.covered #nowfix,body.covered #udfix,body.covered #flfab,body.covered #hprof,body.covered #tjump,body.covered #fab,body.covered #demob{visibility:hidden!important}
